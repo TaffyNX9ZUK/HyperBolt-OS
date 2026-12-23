@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>HyperBolt OS 3.2</title>
+<title>HyperBolt OS 3.7.1</title>
 <style>
 *{box-sizing:border-box;margin:0;font-family:system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000}
@@ -22,9 +22,15 @@ body{display:flex;justify-content:center;align-items:center}
 #grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 4px}
 .ap{text-align:center;font-size:11px;cursor:pointer}
 .ap i{display:flex;width:54px;height:54px;margin:0 auto 4px;border-radius:16px;background:var(--card);align-items:center;justify-content:center;font-style:normal;font-size:28px}
-#app{z-index:20;background:var(--win);color:var(--wf)}
-#app header{display:flex;justify-content:space-between;align-items:center;padding:34px 16px 10px;font-size:20px}
-#ab{flex:1;overflow:auto;touch-action:pan-y;padding:12px 16px 40px}
+.win{z-index:20;background:var(--win);color:var(--wf)}
+.win header{display:flex;justify-content:space-between;align-items:center;padding:34px 16px 10px;font-size:20px}
+#rcs{z-index:28;padding:44px 16px 56px}
+#rcl{flex:1;overflow:auto;touch-action:pan-y}
+.rcard{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:12px;margin:10px 0;cursor:pointer;touch-action:pan-y}
+.rcard i{display:flex;width:48px;height:48px;border-radius:14px;align-items:center;justify-content:center;font-style:normal;font-size:26px;flex:none}
+.rcard i svg{width:36px;height:36px}.rcard i b,.rcard i span{pointer-events:none}
+.rt{flex:1;min-width:0}.rt small{display:block;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rcb{position:absolute;bottom:0;right:8px;z-index:32;display:none;background:#0005;color:#fff;border:0;border-radius:10px;padding:2px 10px;font-size:15px;margin:0}
 #setup{z-index:30;padding:40px 22px 20px;overflow:auto;touch-action:pan-y}
 #auth{z-index:45;background:#000d;align-items:center;justify-content:center;text-align:center;padding:24px}
 #qs{position:absolute;top:0;left:0;right:0;z-index:40;background:#0f0f19f5;padding:30px 16px 14px;border-radius:0 0 24px 24px;transform:translateY(-105%);transition:transform .2s}
@@ -33,7 +39,7 @@ body{display:flex;justify-content:center;align-items:center}
 .tile{padding:13px 4px;border-radius:14px;background:#2a2a3a;text-align:center;font-size:13px;cursor:pointer}
 .tile.on{background:var(--ac);color:#000}
 #edge{position:absolute;top:0;left:0;right:0;height:26px;z-index:36;touch-action:none}
-#bar{position:absolute;bottom:6px;left:50%;width:120px;height:5px;margin-left:-60px;border-radius:5px;background:#fff;opacity:.7;z-index:31;cursor:pointer}
+#bar{position:absolute;bottom:0;left:50%;width:120px;height:24px;padding:9.5px 0;box-sizing:border-box;margin-left:-60px;border-radius:12px;background:#fff;background-clip:content-box;opacity:.7;z-index:31;cursor:pointer}
 #eye{position:absolute;top:0;left:0;right:0;bottom:0;z-index:60;pointer-events:none;background:#ff8a00;mix-blend-mode:multiply;opacity:0}
 #flash{position:absolute;top:0;left:0;right:0;bottom:0;z-index:55;background:#fff;color:#000;display:none;align-items:center;justify-content:center;font-size:26px;text-align:center;cursor:pointer}
 button{font-size:15px;border:0;border-radius:12px;padding:11px 16px;margin:4px 2px;cursor:pointer}
@@ -56,30 +62,88 @@ video{width:100%;border-radius:12px;background:#000;min-height:280px}.fv{width:1
 .gr4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.gr4 button{height:70px;font-size:30px;background:#8883;color:inherit;padding:0}
 #toast{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);background:#000d;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}#toast.on{opacity:1}
 #shut{position:absolute;top:0;left:0;right:0;bottom:0;background:#fff;z-index:75;opacity:0;pointer-events:none}
+.wb{flex:1;overflow:auto;touch-action:pan-y;padding:12px 16px 40px}
+/* ---- 3.6: startup, bootloader, notifications ---- */
+#boot{gap:4px}
+#bbolt{font-size:96px;animation:bpulse 1.1s ease-in-out infinite;filter:drop-shadow(0 0 18px #ffd400aa)}
+@keyframes bpulse{0%,100%{transform:scale(.92);opacity:.8}50%{transform:scale(1.08);opacity:1}}
+#bname{font-size:22px;letter-spacing:2px;animation:bfade .8s both}@keyframes bfade{from{opacity:0;letter-spacing:12px}to{opacity:1;letter-spacing:2px}}
+#bbar{width:150px;height:4px;background:#333;border-radius:4px;overflow:hidden;margin-top:18px}#bpb{display:block;height:100%;width:0;background:#ffd400;transition:width .25s}
+#bst{color:#888;margin-top:6px;font-size:12px;min-height:16px}#bhint{color:#444;font-size:11px;position:absolute;bottom:18px;left:0;right:0}
+#bl{background:#05100a;color:#37ff7a;font-family:ui-monospace,Menlo,monospace;z-index:70;padding:34px 18px;overflow:auto;touch-action:pan-y}
+.blh{font-size:17px;font-weight:700;margin-bottom:8px}.blm{font-size:12px;opacity:.75;margin:8px 0}
+.bb{display:block;width:100%;text-align:left;background:#0b2a17;color:#37ff7a;border:1px solid #1d6b3a;border-radius:8px;padding:12px;margin:6px 0;font:inherit}
+.blpre{white-space:pre-wrap;font-size:11px;max-height:260px;overflow:auto;background:#000;padding:8px;border-radius:8px}
+#bl input[type=file]{background:#0b2a17;color:#37ff7a;border-color:#1d6b3a}
+#alt{position:absolute;top:0;left:0;right:0;bottom:0;z-index:95;background:#fff;touch-action:auto}#alt iframe{width:100%;height:100%;border:0}#altc{position:absolute;top:0;left:0;width:54px;height:54px;z-index:2}
+.nf{background:#ffffff18;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:13px;cursor:pointer;text-align:left}.nf small{opacity:.6;float:right}
+#ln{width:100%;margin-top:16px;max-height:210px;overflow:hidden}
+#nb{position:absolute;left:10px;right:10px;top:-90px;z-index:85;background:#1d1d2bf2;color:#fff;border-radius:16px;padding:10px 14px;font-size:13px;transition:top .25s;box-shadow:0 4px 18px #0008;cursor:pointer}#nb.show{top:10px}#nb div{opacity:.85}
+#nbd{position:absolute;top:8px;right:12px;z-index:37;font-size:11px;background:#0008;color:#fff;border-radius:10px;padding:2px 8px;pointer-events:none;display:none}
+#qs{max-height:88%;overflow:auto}
+a[data-s],a[data-r]{color:var(--ac);cursor:pointer;text-decoration:underline}
+.rdr{font-size:14px;line-height:1.5;word-break:break-word}.rdr h4{margin:10px 0 4px}
+/* ---- 3.7: users ---- */
+#auth{z-index:80}
+#lu{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;width:100%;margin-top:12px}
+.lu{text-align:center;font-size:10px;cursor:pointer;opacity:.7}.lu.me{opacity:1}
+.lu i,.av,.qr i{display:flex;align-items:center;justify-content:center;font-style:normal;border-radius:50%}
+.lu i{width:44px;height:44px;font-size:22px;margin:0 auto 2px;border:2px solid transparent}.lu.me i{border-color:var(--ac)}
+.av{width:36px;height:36px;font-size:20px;flex:none}
+.qr{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:#2a2a3a;margin:6px 0;cursor:pointer;font-size:13px;color:#fff}.qr i{width:34px;height:34px;font-size:18px;flex:none}.qr small{display:block;opacity:.6}
+/* ---- 3.7.1: OS pop-ups ---- */
+#dlg{z-index:100;background:#0009;align-items:center;justify-content:center}
+.dcard{background:var(--win);color:var(--wf);border-radius:20px;padding:22px 20px 18px;width:84%;max-width:330px;box-shadow:0 10px 40px #000a;text-align:left}
+.dt{font-size:18px;font-weight:700;line-height:1.3}.dm{font-size:13px;opacity:.7;margin-top:8px;line-height:1.4;white-space:pre-line}
+.dcard input{margin-top:12px;color:#111;background:#fff}
+.db{display:flex;gap:10px;margin-top:18px}.db button{flex:1;margin:0;padding:12px 8px;font-size:15px;border-radius:12px;cursor:pointer}
+.dr{background:#d62828;color:#fff;font-weight:800;letter-spacing:.5px;border:2px solid #d62828}
+.dk{background:var(--ac);color:#000;font-weight:700;border:2px solid var(--ac)}
+.dc{background:#fff;color:#000;border:2px solid #000}
+.cm pre{white-space:pre-wrap;font-size:12px;background:#8882;padding:8px;border-radius:8px}
 </style></head>
 <body>
 <div id="os">
-  <div class="s on" id="boot"><span>⚡</span><b style="font-size:22px;letter-spacing:2px">HyperBolt OS</b><small>3.2 Lite</small></div>
+  <div class="s on" id="boot"><div id="bbolt">⚡</div><b id="bname">HyperBolt OS</b><small>3.7.1 Lite</small><div id="bbar"><i id="bpb"></i></div><small id="bst">Starting…</small><small id="bhint">Tap 5 times for the bootloader</small></div>
+  <div class="s" id="bl"></div>
   <div class="s" id="setup"></div>
-  <div class="s" id="lock"><div id="t"></div><div id="d"></div><div id="g"></div>
+  <div class="s" id="lock"><div id="t"></div><div id="d"></div><div id="g"></div><div id="ln"></div><div id="lu"></div>
     <button class="c" id="cam">📷</button><button class="c" id="tor">🔦</button><div id="hint"></div></div>
   <div class="s" id="home"><div id="grid"></div></div>
-  <div class="s" id="app"><header><b id="at"></b><button class="g" id="ax">✕</button></header><div id="ab"></div></div>
+  <div id="apps"></div>
+  <div class="s" id="rcs"><h3 style="text-align:center;margin:0 0 4px">Running apps</h3><div class="m2" style="text-align:center;margin:0 0 6px">Apps keep running when you go Home. Swipe a card sideways or tap ✕ to close it completely.</div><div id="rcl"></div><div style="text-align:center"><button class="b" id="rca">Close all</button></div></div>
   <div class="s" id="auth"></div>
-  <div id="qs"><div style="text-align:center;font-size:13px;opacity:.7">⚡ Quick settings</div><div class="tiles" id="tiles"></div>
+  <div id="qs"><div style="text-align:center;font-size:13px;opacity:.7">⚡ Quick settings</div><div id="qu"></div><div class="tiles" id="tiles"></div>
     <div style="font-size:13px">☀ Screen dimmer <input type="range" id="bri" min="30" max="100" value="100" style="width:60%"></div>
-    <div id="net" style="font-size:12px;opacity:.7;margin-top:8px"></div></div>
+    <div id="net" style="font-size:12px;opacity:.7;margin-top:8px"></div><div id="nl"></div></div>
   <div id="flash"><div style="font-size:60px">🔦<div style="font-size:22px">Flashlight ON</div><small style="font-size:13px">Tap to turn off</small></div></div>
-  <div id="shut"></div><div id="toast"></div><div id="edge"></div><div id="bar"></div><div id="eye"></div>
+  <div class="s" id="dlg"></div><div id="nb"></div><div id="nbd"></div><div id="shut"></div><div id="toast"></div><div id="edge"></div><div id="bar"></div><button id="rcb" title="Running apps">▭<span id="rcn"></span></button><div id="eye"></div>
 </div>
 <script>
-// ===== HyperBolt OS 3.2 Lite: one small file, no libraries =====
+// ===== HyperBolt OS 3.7.1 Lite: one small file, no libraries =====
 const $=s=>document.querySelector(s),T0=performance.now();
+const GL=/^#(hint|qs|toast|os|flash|grid|cam|tor|bar|eye)$/;
+const Q=b=>s=>b.querySelector(s)||(GL.test(s)?document.querySelector(s):null);   // each app searches only inside its own window
 window.onerror=m=>{const b=$('#boot');if(b)b.insertAdjacentHTML('beforeend','<p style="color:#f66;font-size:11px;padding:8px">Error: '+m+'</p>')};
 
 // ---- saved data (one key, one object) ----
-const K='hbos3',D={done:0,step:0,lang:'English',name:'',email:'',lock:'',secret:'',face:0,fp:0,real:0,cred:'',eye:0,lvl:40,dark:1,theme:0,note:'',perm:{},inst:[],chats:{},ev:{},todo:[]};
-let S;try{S=Object.assign({},D,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){S=Object.assign({},D)}
+// ---- users: a device-wide registry; each user has their own settings key and their own database keys ----
+const REGK='hbos3.users',CHILD_DEFAULT=['Phone','Camera','Gallery','Calculator','Clock','Games','Notes','Weather','Calendar','Contacts','Browser','Files'],GUEST_APPS=['Phone','Camera','Gallery','Calculator','Clock','Browser','Weather','Calendar','Notes','Games','Files'];
+let REG=null;try{REG=JSON.parse(localStorage.getItem(REGK)||'null')}catch(e){}
+if(REG&&REG.on&&REG.users.some(u=>u.id==='guest')){REG.users=REG.users.filter(u=>u.id!=='guest');REG.cur='owner';try{localStorage.removeItem('hbos3.u.guest');localStorage.setItem(REGK,JSON.stringify(REG))}catch(e){}window.__guestWipe=1}   // a guest session ends when the phone restarts
+function multi(){return !!(REG&&REG.on)}
+const keyOf=u=>{const id=typeof u==='string'?u:u.id;return id==='owner'?'hbos3':'hbos3.u.'+id};
+let CUR=multi()?(REG.users.find(u=>u.id===REG.cur)||REG.users.find(u=>u.role==='owner')||REG.users[0]):{id:'owner',role:'owner',name:'Owner'};
+let K=keyOf(CUR);
+function UP(){return CUR.id==='owner'?'':CUR.id+':'}              // prefix for this user's database keys
+function role(){return multi()?CUR.role:'owner'}
+function can(a){const r=role();switch(a){case 'toggle':case 'reset':case 'recovery':return r==='owner';case 'manage':return r==='owner'||r==='admin';case 'settings':case 'store':return r!=='child'&&r!=='guest'}return true}
+function canEdit(u){if(!multi()||u.id===CUR.id)return false;const r=role();return r==='owner'?u.role!=='owner':r==='admin'?['standard','child','guest'].indexOf(u.role)>=0:false}
+function allowedApp(a){if(!multi())return true;if(CUR.role==='child')return (CUR.allow||CHILD_DEFAULT).indexOf(a[0])>=0&&a[0]!=='Settings';if(CUR.role==='guest')return GUEST_APPS.indexOf(a[0])>=0;return true}
+const D={done:0,step:0,lang:'English',name:'',email:'',lock:'',secret:'',face:0,fp:0,real:0,cred:'',eye:0,lvl:40,dark:1,theme:0,note:'',perm:{},inst:[],chats:{},ev:{},todo:[],nf:[],dnd:0,evn:{},contacts:[],bm:[],hist:[],nid:0,use:{d:'',m:0},ovr:0,hideNf:0};
+const DD=()=>JSON.parse(JSON.stringify(D));   // every user gets their own copy of the default lists
+let S;try{S=Object.assign(DD(),JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){S=DD()}
+if(multi()&&!S.name)S.name=CUR.name||'';
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -93,8 +157,7 @@ function look(){const o=$('#os');o.style.setProperty('--bg',TH[S.theme][1]);o.st
 // ---- screens ----
 let CAM=null,TOR=null;
 const on=id=>$('#'+id).classList.contains('on');
-function closeApp(){$('#app').classList.remove('on');if(CAM){CAM.getTracks().forEach(x=>x.stop());CAM=null}}
-function go(id){['setup','lock','home'].forEach(x=>$('#'+x).classList.toggle('on',x===id));closeApp();$('#qs').classList.remove('open')}
+function go(id){['setup','lock','home'].forEach(x=>$('#'+x).classList.toggle('on',x===id));toHome();closeRecents(true);$('#qs').classList.remove('open');syncNav()}
 function tick(){const d=new Date(),h=d.getHours();$('#t').textContent=pad(h)+':'+pad(d.getMinutes());$('#d').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
   $('#g').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(S.name?', '+S.name:'')}
 setInterval(tick,1000);
@@ -123,7 +186,7 @@ function pat(el,cb,lbl){let q=[];
   el.querySelector('#pc').onclick=()=>{q=[];el.querySelectorAll('.pat button').forEach(b=>b.classList.remove('s'))};
   el.querySelector('#po').onclick=()=>q.length<4?el.querySelector('#pm').textContent='Use at least 4 dots':cb(q.join(''))}
 function lockUI(el){let type=S.lock||'none';
-  const NB='⚠ Face and fingerprint need an https:// address and a phone with face or fingerprint set up. They cannot be turned on from a downloaded file.';
+  const NB='⚠ Face and fingerprint need https:// or http://localhost and a phone with face or fingerprint set up. See Settings → System check.';
   const draw=(note)=>{
     el.innerHTML='<h3>🔒 Screen lock</h3>'+['none','PIN','password','pattern'].map(x=>`<label><input type="radio" name="lk" value="${x}" ${type===x?'checked':''}> ${x}</label>`).join('')+`<div id="mk"></div><h3>Biometrics</h3><label><input type="checkbox" id="fc" ${S.face?'checked':''}> 🙂 Face unlock</label><label><input type="checkbox" id="fp" ${S.fp?'checked':''}> 👆 Fingerprint unlock</label><div class="m" id="bm">${note||''}</div><div class="m2">Uses your phone’s own biometric prompt. A PIN, password or pattern is required as a backup.</div>`;
     const bm=el.querySelector('#bm'),msg=(x,c)=>{bm.textContent=x;bm.style.color=c||'#6c6'};if(!note&&!BIO())msg(NB,'#fc6');
@@ -148,7 +211,7 @@ function ask(ok){const a=$('#auth');a.classList.add('on');
   const bio=async()=>{er.style.color='#6cf';er.textContent='Use your phone’s face or fingerprint…';const r=await wa('verify');r==='ok'?fin():(er.style.color='#f88',er.textContent=(r==='unsupported'?'Biometrics are not available on this page.':'Not recognised.')+' Use your '+S.lock+'.')};
   const bf=a.querySelector('#bf'),bp=a.querySelector('#bp');if(bf)bf.onclick=bio;if(bp)bp.onclick=bio;
   a.querySelector('#ac').onclick=()=>a.classList.remove('on')}
-const unlock=()=>S.lock?ask(()=>go('home')):go('home');
+const unlock=()=>{const bl=limitBlocked();if(bl){overrideAsk(bl);return}S.lock?ask(()=>go('home')):go('home')};
 $('#hint').onclick=unlock;
 
 // ---- eye care, themes, permissions (used by setup AND Settings) ----
@@ -169,8 +232,8 @@ function permUI(el,all){el.innerHTML='<h3>📲 App permissions</h3><div class="m
 // ---- setup: shown before the phone can be used ----
 const ST=[
  sb=>{sb.innerHTML=`<div class="logo">⚡</div><h2 style="text-align:center">${t(3)}</h2><h3>🌐 Language</h3><select id="ln">${Object.keys(TR).map(l=>`<option ${l===S.lang?'selected':''}>${l}</option>`).join('')}</select>`;$('#ln').onchange=e=>{S.lang=e.target.value;save();setup()}},
- sb=>{sb.innerHTML=`<h3>👤 About you</h3><input id="nm" placeholder="Your name or HyperBolt ID" value="${esc(S.name)}"><input id="em" type="email" placeholder="Email address" value="${esc(S.email)}">`;
-   return()=>{const n=$('#nm').value.trim(),e=$('#em').value.trim();if(n.length<2){$('#se').textContent='Enter a name (2+ letters)';return false}if(!/^\S+@\S+\.\S+$/.test(e)){$('#se').textContent='Enter a valid email';return false}S.name=n;S.email=e;save()}},
+ sb=>{sb.innerHTML=`<h3>👤 About you</h3><input id="nm" placeholder="Your name or HyperBolt ID" value="${esc(S.name)}"><div class="m2" style="margin-top:10px">Email <b>(optional)</b></div><input id="em" type="email" placeholder="Email address (optional)" value="${esc(S.email)}">`;
+   return()=>{const n=$('#nm').value.trim(),e=$('#em').value.trim();if(n.length<2){$('#se').textContent='Enter a name (2+ letters)';return false}if(e&&!/^\S+@\S+\.\S+$/.test(e)){$('#se').textContent='That email does not look right. Fix it or leave it empty.';return false}S.name=n;S.email=e;save()}},
  sb=>lockUI(sb),
  sb=>eyeUI(sb),
  sb=>themeUI(sb),
@@ -180,12 +243,13 @@ function setup(){go('setup');const el=$('#setup'),n=ST.length,i=S.step;
   el.innerHTML='<div class="dots">'+ST.map((_,k)=>`<span class="${k<=i?'a':''}"></span>`).join('')+`</div><div id="sb"></div><div class="nav"><button class="g" id="bk" style="visibility:${i?'visible':'hidden'}">${t(2)}</button><button class="b" id="nx">${i===n-1?'Start ⚡':t(1)}</button></div><div class="m" id="se" style="color:#f88"></div>`;
   const chk=ST[i]($('#sb'))||(()=>1);
   $('#bk').onclick=()=>{S.step--;save();setup()};
-  $('#nx').onclick=()=>{if(chk()===false)return;if(i===n-1){S.done=1;save();go('lock')}else{S.step++;save();setup()}}}
+  $('#nx').onclick=()=>{if(chk()===false)return;if(i===n-1){S.done=1;syncMe();save();go('lock');notify('⚡ Welcome to HyperBolt OS','Swipe down from the top to see notifications.','Settings')}else{S.step++;save();setup()}}}
 
 // ---- big data (photos, files) lives in IndexedDB; small settings live in localStorage ----
 const DB={o(){return DB._d||(DB._d=new Promise((ok,no)=>{const r=indexedDB.open('hbos',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=no}))},
- async get(k){try{const d=await DB.o();return await new Promise(r=>{const q=d.transaction('f').objectStore('f').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()})}catch(e){}},
- async set(k,v){try{const d=await DB.o();d.transaction('f','readwrite').objectStore('f').put(v,k)}catch(e){}}};
+ async get(k){try{const d=await DB.o();return await new Promise(r=>{const q=d.transaction('f').objectStore('f').get(UP()+k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()})}catch(e){}},
+ async set(k,v){try{const d=await DB.o();d.transaction('f','readwrite').objectStore('f').put(v,UP()+k)}catch(e){}}};
+DB.del=async k=>{try{const d=await DB.o();d.transaction('f','readwrite').objectStore('f').delete(UP()+k)}catch(e){}};
 const getP=async()=>(await DB.get('photos'))||[];
 const shrink=f=>new Promise(r=>{const i=new Image;i.onload=()=>{const s=Math.min(1,720/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.7))};i.onerror=()=>r('');i.src=URL.createObjectURL(f)});
 
@@ -199,35 +263,35 @@ const JK=['Why did the phone wear glasses? It lost its contacts! 😄','What do 
 const offline=b=>{if(navigator.onLine)return 0;b.innerHTML='<p style="text-align:center;margin-top:60px;font-size:40px">📵</p><p style="text-align:center">No internet</p>';return 1};
 
 // ===== default apps =====
-function settings(b){b.innerHTML=`<div class="row">Language<select id="sl" style="width:auto">${Object.keys(TR).map(l=>`<option ${l===S.lang?'selected':''}>${l}</option>`).join('')}</select></div><div class="row">Account<span>${esc(S.name)}</span></div><div id="s1"></div><div id="s2"></div><div id="s3"></div><div style="margin-top:12px"><button class="b" id="ru">🔁 Run setup again</button><button class="g" id="rs">Reset phone</button></div><h3>About</h3><div class="row">Version<b>HyperBolt OS 3.2 Lite</b></div><div class="row">Ready in<b>${READY} ms</b></div><div class="row">Size<b>${(document.documentElement.outerHTML.length/1024).toFixed(1)} KB</b></div><div class="row">Apps<b>${all().length}</b></div><div class="m2">New in 3.2: no pretend features. Screenshot in the pull-down menu, real chat rooms, real biometrics only, saved voice recordings.</div>`;
-  eyeUI($('#s1'));permUI($('#s2'));lockUI($('#s3'));
+function settings(b){const $=Q(b);b.innerHTML=`<div class="row">Language<select id="sl" style="width:auto">${Object.keys(TR).map(l=>`<option ${l===S.lang?'selected':''}>${l}</option>`).join('')}</select></div><div class="row">Account<span>${esc(S.name)}${multi()?' · '+ROLES[CUR.role]:''}</span></div><div id="s5"></div><div id="s1"></div><div id="s4"></div><div id="s6"></div><div id="s2"></div><div id="s3"></div><div style="margin-top:12px"><button class="b" id="ru">🔁 Run setup again</button>${can('reset')?'<button class="g" id="rs">Reset phone</button>':''}</div><h3>About</h3><div class="row">Version<b>HyperBolt OS 3.7.1 Lite</b></div><div class="row">Ready in<b>${READY} ms</b></div><div class="row">Size<b>${(document.documentElement.outerHTML.length/1024).toFixed(1)} KB</b></div><div class="row">Apps<b>${all().length}</b></div><div class="m2">New in 3.7.1: optional email in setup, delete users, the OS's own pop-up boxes, 75+ websites, a browser with a built-in website opener (Direct, Enhanced, Reader), Code Studio (HTML, CSS, JavaScript, Markdown, JSON, CSV, SVG) and a System check for fingerprint, Face ID and camera.</div>`;
+  eyeUI($('#s1'));permUI($('#s2'));lockUI($('#s3'));nfUI($('#s4'));usersUI($('#s5'));checkUI($('#s6'));
   $('#sl').onchange=e=>{S.lang=e.target.value;save();$('#hint').textContent=t(0)};
   $('#ru').onclick=()=>{S.step=0;save();setup()};
-  $('#rs').onclick=()=>{if(confirm('Erase everything and restart?')){try{localStorage.removeItem(K);indexedDB.deleteDatabase('hbos')}catch(e){}location.reload()}}}
-function themes(b){b.innerHTML='<div id="a1"></div><div id="a2"></div>';themeUI($('#a1'));eyeUI($('#a2'))}
+  if($('#rs'))$('#rs').onclick=async()=>{if(await osConfirm('Are you sure you want to reset the phone?','This will delete all data in the phone.','RESET',true))wipeAll()}}
+function themes(b){const $=Q(b);b.innerHTML='<div id="a1"></div><div id="a2"></div>';themeUI($('#a1'));eyeUI($('#a2'))}
 
-function store(b){let cat='All',q='';const cats=['All','Apps','Tools','Websites'];
+function store(b){const $=Q(b);let cat='All',q='';const cats=['All','Apps','Tools','Websites','News','Social','Shop','Work','Tech','Learn','Streaming'];
   const d=()=>{const L=X.filter(a=>(cat==='All'||a[5]===cat)&&(a[0]+' '+a[6]).toLowerCase().includes(q.toLowerCase()));
     b.innerHTML=`<div style="text-align:center"><div style="width:70px;margin:0 auto">${BASKET}</div><h2>HyperBolt Store</h2></div><input id="sq" placeholder="Search apps and websites" value="${esc(q)}"><div>${cats.map(c=>`<button class="${c===cat?'b':'g'}" data-c="${c}">${c}</button>`).join('')}</div>`+
-    (L.map(a=>`<div class="row" style="flex-wrap:wrap;gap:6px"><span style="display:flex;gap:10px;align-items:center"><span style="font-size:28px;width:36px;text-align:center">${a[1]}</span><span><b>${esc(a[0])}</b><br><small style="opacity:.6">${esc(a[6])}</small></span></span><span>${S.inst.includes(a[4])?`<button class="b" data-o="${a[4]}">Open</button><button class="g" data-u="${a[4]}">Remove</button>`:`<button class="b" data-g="${a[4]}">⬇ Get</button>`}</span></div>`).join('')||'<p class="m2">No results</p>');
+    (L.map(a=>`<div class="row" style="flex-wrap:wrap;gap:6px"><span style="display:flex;gap:10px;align-items:center"><span style="min-width:40px;height:40px;padding:0 4px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;background:${a[3]||''}">${a[1]}</span><span><b>${esc(a[0])}</b><br><small style="opacity:.6">${esc(a[6])}</small></span></span><span>${S.inst.includes(a[4])?`<button class="b" data-o="${a[4]}">Open</button><button class="g" data-u="${a[4]}">Remove</button>`:`<button class="b" data-g="${a[4]}">⬇ Get</button>`}</span></div>`).join('')||'<p class="m2">No results</p>');
     $('#sq').onchange=e=>{q=e.target.value;d()};
     b.onclick=e=>{const t=e.target,c=t.dataset.c,g=t.dataset.g,u=t.dataset.u,o=t.dataset.o;
       if(c){cat=c;d()}else if(g){S.inst.push(g);save();grid();d();toast('Added to your home screen')}
       else if(u){S.inst=S.inst.filter(i=>i!==u);save();grid();d()}else if(o)openApp(X.find(a=>a[4]===o))}};d()}
 
-function games(b){const G={'🐍 Snake':snake,'⭕ Tic-Tac-Toe':ttt,'🧠 Memory Match':memory};
+function games(b){const $=Q(b);const G={'🐍 Snake':snake,'⭕ Tic-Tac-Toe':ttt,'🧠 Memory Match':memory};
   const m=()=>{b.innerHTML='<h3>🎮 Games</h3>'+Object.keys(G).map(k=>`<button class="b" data-g="${k}" style="display:block;width:100%;margin:8px 0">${k}</button>`).join('');
     b.onclick=e=>{const g=e.target.dataset.g;if(g){b.innerHTML='<button class="g" id="gb">← Games</button><div id="gx"></div>';b.onclick=null;$('#gb').onclick=m;G[g]($('#gx'))}}};m()}
-function snake(b){b.innerHTML='<canvas id="sc" width="300" height="300" style="width:100%;background:#111;border-radius:12px"></canvas><div style="text-align:center;margin-top:6px"><button class="g" data-d="U">⬆</button><br><button class="g" data-d="L">⬅</button><button class="g" data-d="D">⬇</button><button class="g" data-d="R">➡</button></div><h3 id="ss" style="text-align:center">Score 0</h3><div style="text-align:center"><button class="b" id="sr">Restart</button></div>';
+function snake(b){const $=Q(b);b.innerHTML='<canvas id="sc" width="300" height="300" style="width:100%;background:#111;border-radius:12px"></canvas><div style="text-align:center;margin-top:6px"><button class="g" data-d="U">⬆</button><br><button class="g" data-d="L">⬅</button><button class="g" data-d="D">⬇</button><button class="g" data-d="R">➡</button></div><h3 id="ss" style="text-align:center">Score 0</h3><div style="text-align:center"><button class="b" id="sr">Restart</button></div>';
   const x=$('#sc').getContext('2d'),N=15,Z=20,dirs={U:[0,-1],D:[0,1],L:[-1,0],R:[1,0]};let sn,dr,f,sc,dead;
   const init=()=>{sn=[[7,7]];dr=[1,0];f=[3,3];sc=0;dead=0;$('#ss').textContent='Score 0'};init();
   b.querySelectorAll('[data-d]').forEach(k=>k.onclick=()=>{const n=dirs[k.dataset.d];if(n[0]!==-dr[0]||n[1]!==-dr[1])dr=n});$('#sr').onclick=init;
-  const iv=setInterval(()=>{if(!$('#sc')){clearInterval(iv);return}if(dead)return;
+  const iv=setInterval(()=>{if(!b.isConnected){clearInterval(iv);return}if(!b.offsetParent||dead)return;
     const h=[(sn[0][0]+dr[0]+N)%N,(sn[0][1]+dr[1]+N)%N];
     if(sn.length>1&&sn.some(s=>s[0]===h[0]&&s[1]===h[1])){dead=1;$('#ss').textContent='Game over! Score '+sc;return}
     sn.unshift(h);if(h[0]===f[0]&&h[1]===f[1]){sc++;f=[Math.random()*N|0,Math.random()*N|0];$('#ss').textContent='Score '+sc}else sn.pop();
     x.fillStyle='#111';x.fillRect(0,0,300,300);x.font='18px sans-serif';x.fillStyle='#ffd400';x.fillText('⚡',f[0]*Z,f[1]*Z+16);x.fillStyle='#4f4';sn.forEach(s=>x.fillRect(s[0]*Z+1,s[1]*Z+1,Z-2,Z-2))},170)}
-function ttt(b){let g=Array(9).fill(''),over=0;const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],win=p=>L.some(l=>l.every(i=>g[i]===p));
+function ttt(b){const $=Q(b);let g=Array(9).fill(''),over=0;const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],win=p=>L.some(l=>l.every(i=>g[i]===p));
   const d=m=>{b.innerHTML='<div class="gr3">'+g.map((v,i)=>`<button data-i="${i}">${v}</button>`).join('')+`</div><h3 style="text-align:center">${m||'You are ❌. Your turn!'}</h3><div style="text-align:center"><button class="b" id="nw">New game</button></div>`;
     $('#nw').onclick=()=>{g=Array(9).fill('');over=0;d()};
     b.querySelector('.gr3').onclick=e=>{const i=e.target.dataset.i;if(i===undefined||g[i]||over)return;g[i]='❌';
@@ -235,40 +299,76 @@ function ttt(b){let g=Array(9).fill(''),over=0;const L=[[0,1,2],[3,4,5],[6,7,8],
       let mv=null;for(const p of ['⭕','❌'])for(const j of em){g[j]=p;const w=win(p);g[j]='';if(w&&mv===null)mv=j}
       if(mv===null)mv=g[4]===''?4:em[Math.floor(Math.random()*em.length)];g[mv]='⭕';
       if(win('⭕')){over=1;return d('Phone wins 🤖')}if(g.every(v=>v)){over=1;return d('Draw')}d()}};d()}
-function memory(b){const E=['🐶','🐱','🦊','🐸','🐵','🦁','🐼','🐙'];let c,op,mt,mv;const init=()=>{c=E.concat(E).sort(()=>Math.random()-.5);op=[];mt=[];mv=0};init();
+function memory(b){const $=Q(b);const E=['🐶','🐱','🦊','🐸','🐵','🦁','🐼','🐙'];let c,op,mt,mv;const init=()=>{c=E.concat(E).sort(()=>Math.random()-.5);op=[];mt=[];mv=0};init();
   const d=()=>{b.innerHTML='<div class="gr4">'+c.map((e,i)=>`<button data-i="${i}">${op.includes(i)||mt.includes(i)?e:'❓'}</button>`).join('')+`</div><h3 style="text-align:center">Moves: ${mv}${mt.length===16?' 🎉 You win!':''}</h3><div style="text-align:center"><button class="b" id="mr">New game</button></div>`;
     $('#mr').onclick=()=>{init();d()};
     b.querySelector('.gr4').onclick=e=>{const i=+e.target.dataset.i;if(isNaN(i)||op.length>1||op.includes(i)||mt.includes(i))return;op.push(i);d();
       if(op.length===2){mv++;if(c[op[0]]===c[op[1]]){mt.push(...op);op=[];d()}else setTimeout(()=>{op=[];d()},700)}}};d()}
 
-function youtube(b){if(offline(b))return;b.innerHTML='<input id="yq" placeholder="Search YouTube"><button class="b" id="ys">Search ↗</button><input id="yl" placeholder="Or paste a YouTube link to watch here"><button class="g" id="yp">▶ Play here</button><div class="m2" id="ym"></div><iframe id="yf" allow="autoplay; fullscreen" allowfullscreen style="display:none;width:100%;height:220px;border:0;border-radius:12px;margin-top:8px"></iframe>';
+function youtube(b){const $=Q(b);if(offline(b))return;b.innerHTML='<input id="yq" placeholder="Search YouTube"><button class="b" id="ys">Search ↗</button><input id="yl" placeholder="Or paste a YouTube link to watch here"><button class="g" id="yp">▶ Play here</button><div class="m2" id="ym"></div><iframe id="yf" allow="autoplay; fullscreen" allowfullscreen style="display:none;width:100%;height:220px;border:0;border-radius:12px;margin-top:8px"></iframe>';
   $('#ys').onclick=()=>{const q=$('#yq').value.trim();window.open(q?'https://www.youtube.com/results?search_query='+encodeURIComponent(q):'https://www.youtube.com','_blank')};
   $('#yp').onclick=()=>{const m=$('#yl').value.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);if(!m){$('#ym').textContent='Paste a full YouTube video link.';return}$('#ym').textContent='';const f=$('#yf');f.style.display='block';f.src='https://www.youtube.com/embed/'+m[1]}}
-function google(b){b.innerHTML='<h1 style="text-align:center;margin:24px 0"><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></h1><input id="q" placeholder="Search…"><button class="b" id="go">Search</button><div class="m2" id="gm"></div>';
+function google(b){const $=Q(b);b.innerHTML='<h1 style="text-align:center;margin:24px 0"><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></h1><input id="q" placeholder="Search…"><button class="b" id="go">Search</button><div class="m2" id="gm"></div>';
   $('#go').onclick=()=>{const q=$('#q').value.trim();if(!navigator.onLine){$('#gm').textContent='No internet.';return}if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank')}}
-function browser(b){const WEB=[['Wikipedia','wikipedia.org'],['YouTube','youtube.com'],['Khan Academy','khanacademy.org'],['Scratch','scratch.mit.edu'],['NASA','nasa.gov']];
-  b.innerHTML='<input id="u" placeholder="Website, e.g. wikipedia.org"><button class="b" id="go">Open here</button><button class="g" id="nt">New tab ↗</button><div>'+WEB.map(w=>`<button class="g" data-u="${w[1]}">${w[0]}</button>`).join('')+'</div><div class="m2">Some sites refuse to show inside an app. Use “New tab” for those.</div><iframe id="fr" style="display:none;width:100%;height:360px;border:1px solid #8884;border-radius:10px;background:#fff"></iframe>';
-  const url=()=>{let u=$('#u').value.trim();return u?(/^https?:/.test(u)?u:'https://'+u):''};
-  $('#go').onclick=()=>{const u=url();if(u){$('#fr').style.display='block';$('#fr').src=u}};$('#nt').onclick=()=>{const u=url();if(u)window.open(u,'_blank')};
-  b.onclick=e=>{const u=e.target.dataset.u;if(u){$('#u').value=u;$('#go').click()}}}
-function camera(b){let fc='environment';b.innerHTML='<video id="v" autoplay playsinline muted></video><div style="text-align:center"><button class="g" id="fl">🔄 Flip</button><button class="b" id="sh">📸 Photo</button></div><div class="m2" id="cm"></div>';
-  const st=async()=>{if(CAM)CAM.getTracks().forEach(x=>x.stop());try{CAM=await navigator.mediaDevices.getUserMedia({video:{facingMode:fc}});$('#v').srcObject=CAM;$('#cm').textContent=''}catch(e){$('#cm').textContent='Camera blocked or missing. Allow it, then tap Flip.'}};
+function browser(b){const $=Q(b);S.bm=S.bm||[];S.hist=S.hist||[];
+  const DEF=[['Wikipedia','https://en.wikipedia.org'],['BBC News','https://www.bbc.com/news'],['YouTube','https://www.youtube.com'],['GitHub','https://github.com'],['MDN Web Docs','https://developer.mozilla.org']],PROXY='https://api.allorigins.win/raw?url=';
+  const MODES=[['direct','Direct','Shows the site in a frame. Works for sites that allow it.'],['enhanced','Enhanced','Loads most sites through a proxy, with their styles and scripts.'],['reader','Reader','Plain text. Works for almost every page.']];
+  let fr=null;
+  b.innerHTML=`<input id="u" placeholder="Website address or search"><div><button class="b" id="go">Open</button><button class="g" id="nt">New tab ↗</button><button class="g" id="bk">⭐ Save</button></div><div class="m2">How to open pages</div><div id="modes"></div><div class="m2" id="bmsg"></div><div id="chips"></div><div id="bw"></div><details style="margin-top:12px"><summary class="m2">Browser settings</summary><div class="m2">Proxy for Enhanced mode</div><input id="px" placeholder="${PROXY}"><button class="g" id="pxs">Save</button><button class="g" id="pxr">Reset</button><div class="m2">Enhanced mode asks this service to fetch a page for you. It can see which page you open.</div></details>`;
+  $('#px').value=S.proxy||'';
+  const msg=t=>{$('#bmsg').textContent=t||''};
+  const mode=()=>S.bmode||'direct';
+  const modes=()=>{$('#modes').innerHTML=MODES.map(m=>`<button class="${mode()===m[0]?'b':'g'}" data-m="${m[0]}">${m[1]}</button>`).join('')+`<div class="m2">${MODES.find(m=>m[0]===mode())[2]}</div>`};
+  const norm=v=>{v=v.trim();if(!v)return'';if(/^https?:\/\//i.test(v))return v;if(!/\s/.test(v)&&/^[\w-]+(\.[\w-]+)+(\/.*)?$/.test(v))return'https://'+v;return''};
+  const chips=()=>{$('#chips').innerHTML=[...DEF,...S.bm].map(x=>`<button class="g" data-u="${esc(x[1])}">${esc(x[0])}</button>`).join('')+(S.hist.length?'<div class="m2">Recent: '+S.hist.slice(0,5).map(h=>`<a data-r="${esc(h)}">${esc(h.replace(/^https?:\/\//,'').slice(0,26))}</a>`).join(' · ')+'</div>':'')};
+  const hist=u=>{S.hist=[u,...S.hist.filter(x=>x!==u)].slice(0,20);save();chips()};
+  const search=v=>window.open('https://www.google.com/search?q='+encodeURIComponent(v),'_blank');
+  const direct=u=>{$('#bw').innerHTML=`<iframe allow="camera; microphone; geolocation; fullscreen; autoplay; clipboard-write" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads" src="${esc(u)}" style="width:100%;height:420px;border:1px solid #8884;border-radius:10px;background:#fff"></iframe>`;fr=$('#bw iframe');msg('If the page stays blank, that site does not allow frames. Try Enhanced or Reader.')};
+  const enhanced=async u=>{if(!navigator.onLine){msg('No internet.');return}
+    if(!S.pxok){if(!await osConfirm('Use the proxy?','Enhanced mode asks a free proxy service to fetch the page for you. The proxy can see which page you open.','CONTINUE',false))return;S.pxok=1;save()}
+    $('#bw').innerHTML='<p class="m2">Loading…</p>';
+    try{const r=await fetch((S.proxy||PROXY)+encodeURIComponent(u));if(!r.ok)throw 0;let h=await r.text();
+      const inj=`<base href="${u.replace(/"/g,'%22')}"><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&!/^(javascript|mailto|tel):/i.test(a.getAttribute('href'))){e.preventDefault();parent.postMessage({hbnav:a.href},'*')}},true)<\/script>`;
+      h=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,m=>m+inj):inj+h;
+      $('#bw').innerHTML='<iframe sandbox="allow-scripts allow-forms allow-popups allow-modals" allow="fullscreen" style="width:100%;height:420px;border:1px solid #8884;border-radius:10px;background:#fff"></iframe>';fr=$('#bw iframe');fr.srcdoc=h;msg('Loaded through the proxy.')}
+    catch(e){$('#bw').innerHTML='';msg('Could not load that page through the proxy. Try Reader or New tab.')}};
+  const reader=async u=>{if(!navigator.onLine){msg('No internet.');return}
+    if(!S.rdok){if(!await osConfirm('Use Reader mode?','Reader mode sends the page address to the free service r.jina.ai, which fetches the page text for you.','CONTINUE',false))return;S.rdok=1;save()}
+    $('#bw').innerHTML='<p class="m2">Loading…</p>';
+    try{const r=await fetch('https://r.jina.ai/'+u);if(!r.ok)throw 0;let t=(await r.text()).slice(0,60000);
+      t=esc(t).replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,(m,a,l)=>`<a data-r="${l}">${a}</a>`).replace(/^#{1,6} (.*)$/gm,'<h4>$1</h4>').replace(/\n/g,'<br>');
+      $('#bw').innerHTML='<div class="rdr">'+t+'</div>';msg('')}catch(e){$('#bw').innerHTML='';msg('Could not load that page.')}};
+  const load=async u=>{$('#u').value=u;hist(u);msg('');const m=mode();if(m==='direct')direct(u);else if(m==='enhanced')await enhanced(u);else await reader(u)};
+  const mh=e=>{if(fr&&e.source===fr.contentWindow&&e.data&&e.data.hbnav)load(e.data.hbnav)};
+  addEventListener('message',mh);b.addEventListener('hb-kill',()=>removeEventListener('message',mh));
+  b.addEventListener('hb-nav',e=>load(e.detail));
+  $('#go').onclick=()=>{const v=$('#u').value,u=norm(v);if(u)load(u);else if(v.trim())search(v)};
+  $('#u').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+  $('#nt').onclick=()=>{const v=$('#u').value,u=norm(v);if(u){hist(u);window.open(u,'_blank')}else if(v.trim())search(v)};
+  $('#bk').onclick=()=>{const u=norm($('#u').value);if(!u){toast('Type a website address first');return}if(!S.bm.some(x=>x[1]===u)){S.bm.push([u.replace(/^https?:\/\/(www\.)?/,'').slice(0,18),u]);save();chips();toast('Saved ⭐')}};
+  $('#pxs').onclick=()=>{S.proxy=$('#px').value.trim();save();toast('Proxy saved')};$('#pxr').onclick=()=>{S.proxy='';$('#px').value='';save();toast('Proxy reset')};
+  b.addEventListener('click',e=>{const t=e.target,u=t.dataset.u,r=t.dataset.r,m=t.dataset.m;if(m){S.bmode=m;save();modes()}else if(u){$('#u').value=u;$('#go').click()}else if(r){e.preventDefault();load(r)}});
+  modes();chips();if(window.__nav){const u=window.__nav;window.__nav=null;load(u)}}
+function openInBrowser(url){window.__nav=url;const a=all().find(x=>x[0]==='Browser');if(!a){window.open(url,'_blank');return}const t=RUN.find(x=>x.a===a);openApp(a);if(t&&t.body){window.__nav=null;t.body.dispatchEvent(new CustomEvent('hb-nav',{detail:url}))}}
+function camera(b){const $=Q(b);let fc='environment';b.innerHTML='<video id="v" autoplay playsinline muted></video><div style="text-align:center"><button class="g" id="fl">🔄 Flip</button><button class="b" id="sh">📸 Photo</button></div><div class="m2" id="cm"></div>';
+  const st=async()=>{if(CAM)CAM.getTracks().forEach(x=>x.stop());try{const m=await navigator.mediaDevices.getUserMedia({video:{facingMode:fc}});if(!$('#v')||!$('#v').offsetParent){m.getTracks().forEach(x=>x.stop());return}CAM=m;$('#v').srcObject=CAM;$('#cm').textContent=''}catch(e){const c=$('#cm');if(c)c.textContent='Camera blocked or missing. Allow it, then tap Flip.'}};
   $('#fl').onclick=()=>{fc=fc==='user'?'environment':'user';st()};
   $('#sh').onclick=async()=>{const v=$('#v');if(!v.videoWidth)return;const s=Math.min(1,720/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=v.videoWidth*s;c.height=v.videoHeight*s;c.getContext('2d').drawImage(v,0,0,c.width,c.height);
-    const P=await getP();P.push(c.toDataURL('image/jpeg',.7));await DB.set('photos',P);$('#cm').textContent='✔ Saved to Gallery ('+P.length+')'};st()}
-async function gallery(b){let P=await getP();
+    const P=await getP();P.push(c.toDataURL('image/jpeg',.7));await DB.set('photos',P);$('#cm').textContent='✔ Saved to Gallery ('+P.length+')'};
+  const stopCam=()=>{if(CAM){CAM.getTracks().forEach(x=>x.stop());CAM=null}};b.addEventListener('hb-bg',stopCam);b.addEventListener('hb-kill',stopCam);b.addEventListener('hb-fg',st);st()}
+async function gallery(b){const $=Q(b);let P=await getP();
   const d=()=>{b.innerHTML='<input type="file" id="gi" accept="image/*" multiple style="margin-bottom:8px">'+(P.length?P.map((p,i)=>`<img src="${p}" data-i="${i}" style="width:32%;margin:.6%;aspect-ratio:1;object-fit:cover;border-radius:8px">`).join(''):'<p class="m2">No photos yet. Take some with Camera or import them above.</p>');
     $('#gi').onchange=async e=>{for(const f of e.target.files){const u=await shrink(f);if(u)P.push(u)}await DB.set('photos',P);d()};
     b.onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;
       b.innerHTML=`<img src="${P[+i]}" style="width:100%;border-radius:12px"><div style="text-align:center"><button class="g" id="gb">← Back</button><a class="b" href="${P[+i]}" download="photo-${+i+1}.jpg" style="display:inline-block;text-decoration:none;border-radius:12px;padding:11px 16px;margin:4px">⬇ Save</a><button class="g" id="gx">🗑 Delete</button></div>`;b.onclick=null;
       $('#gb').onclick=d;$('#gx').onclick=async()=>{P.splice(+i,1);await DB.set('photos',P);d()}}};d()}
-function phone(b){let n='';b.innerHTML='<div class="big" id="pn"></div><div class="keys">'+'123456789*0#'.split('').map(k=>`<button>${k}</button>`).join('')+'</div><button class="b" id="pc">📞 Call</button><button class="g" id="pd">⌫</button>';
+function phone(b){const $=Q(b);let n='';b.innerHTML='<div class="big" id="pn"></div><div class="keys">'+'123456789*0#'.split('').map(k=>`<button>${k}</button>`).join('')+'</div><button class="b" id="pc">📞 Call</button><button class="g" id="pd">⌫</button>';
   b.querySelector('.keys').onclick=e=>{if(e.target.tagName==='BUTTON'){n+=e.target.textContent;$('#pn').textContent=n}};
   $('#pd').onclick=()=>{n=n.slice(0,-1);$('#pn').textContent=n};$('#pc').onclick=()=>n&&(location.href='tel:'+encodeURIComponent(n))}
-function calc(b){let e='';b.innerHTML='<div class="big" id="cd" style="text-align:right;word-break:break-all"></div><div class="keys" style="grid-template-columns:repeat(4,1fr)">'+['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','=','+','C','(',')','⌫'].map(k=>`<button>${k}</button>`).join('')+'</div>';
+function calc(b){const $=Q(b);let e='';b.innerHTML='<div class="big" id="cd" style="text-align:right;word-break:break-all"></div><div class="keys" style="grid-template-columns:repeat(4,1fr)">'+['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','=','+','C','(',')','⌫'].map(k=>`<button>${k}</button>`).join('')+'</div>';
   b.querySelector('.keys').onclick=ev=>{if(ev.target.tagName!=='BUTTON')return;const v=ev.target.textContent;
     if(v==='C')e='';else if(v==='⌫')e=e.slice(0,-1);else if(v==='='){try{e=String(Function('return '+e.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-'))())}catch(x){e='Error'}}else{if(e==='Error')e='';e+=v}$('#cd').textContent=e}}
-function weather(b){if(offline(b))return;const W=c=>c===0?'☀️':c<4?'⛅':c<50?'🌫️':c<68?'🌧️':c<78?'❄️':c<83?'🌦️':'⛈️';
+function weather(b){const $=Q(b);if(offline(b))return;const W=c=>c===0?'☀️':c<4?'⛅':c<50?'🌫️':c<68?'🌧️':c<78?'❄️':c<83?'🌦️':'⛈️';
   b.innerHTML='<input id="ct" placeholder="City name"><button class="b" id="wg">Get weather</button><button class="g" id="wl">📍 My location</button><div id="wr"></div>';
   const show=async(la,lo,nm)=>{const r=$('#wr');r.textContent='Loading…';
     try{const j=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto`)).json();const c=j.current,d=j.daily;
@@ -277,26 +377,33 @@ function weather(b){if(offline(b))return;const W=c=>c===0?'☀️':c<4?'⛅':c<5
   $('#wg').onclick=async()=>{const q=$('#ct').value.trim();if(!q)return;try{const g=await(await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(q))).json();if(!g.results){$('#wr').textContent='City not found';return}const x=g.results[0];show(x.latitude,x.longitude,x.name)}catch(e){$('#wr').textContent='Could not search. Check your connection.'}};
   $('#wl').onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>show(p.coords.latitude,p.coords.longitude,'Your location'),()=>$('#wr').textContent='Location not allowed'):0;
   if(WQ){$('#ct').value=WQ;WQ='';$('#wg').click()}}
-function calendar(b){let d=new Date();d.setDate(1);S.ev=S.ev||{};
+function calendar(b){const $=Q(b);let d=new Date();d.setDate(1);S.ev=S.ev||{};
   const dr=()=>{const y=d.getFullYear(),m=d.getMonth(),f=d.getDay(),n=new Date(y,m+1,0).getDate(),now=new Date();let c='';for(let i=0;i<f;i++)c+='<div></div>';
     for(let i=1;i<=n;i++){const k=y+'-'+pad(m+1)+'-'+pad(i),td=now.getFullYear()===y&&now.getMonth()===m&&now.getDate()===i;c+=`<div data-k="${k}" style="padding:8px 0;text-align:center;border-radius:50%;cursor:pointer;${td?'background:var(--ac);color:#000;font-weight:700':''}">${i}${S.ev[k]?'<br><small>•</small>':''}</div>`}
     const evs=Object.keys(S.ev).filter(k=>k.startsWith(y+'-'+pad(m+1))).sort();
     b.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><button class="g" id="cp">◀</button><h3>${d.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</h3><button class="g" id="cn">▶</button></div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px">${'SMTWTFS'.split('').map(x=>`<b style="text-align:center">${x}</b>`).join('')}${c}</div><div class="m2">Tap a day to add or edit an event.</div>`+evs.map(k=>`<div class="row"><span>📌 ${k.slice(8)}</span><span>${esc(S.ev[k])}</span></div>`).join('');
     $('#cp').onclick=()=>{d.setMonth(m-1);dr()};$('#cn').onclick=()=>{d.setMonth(m+1);dr()};
-    b.onclick=e=>{const k=e.target.closest('[data-k]');if(!k)return;const v=prompt('Event for '+k.dataset.k+' (empty to delete)',S.ev[k.dataset.k]||'');if(v===null)return;if(v.trim())S.ev[k.dataset.k]=v.trim();else delete S.ev[k.dataset.k];save();dr()}};dr()}
-function movies(b){let tab=0;
-  const d=()=>{b.innerHTML=`<div><button class="${tab?'g':'b'}" data-t="0">🎥 My videos</button><button class="${tab?'b':'g'}" data-t="1">📺 Free to watch</button></div>`+(tab?FREE.map(f=>`<div class="row" data-u="${f[1]}" style="cursor:pointer"><span>${f[2]} ${f[0]}</span><span>↗</span></div>`).join('')+'<div class="m2">Opens in a new tab.</div>':'<input type="file" id="vf" accept="video/*" multiple><video id="mv" controls playsinline style="margin-top:8px;min-height:160px"></video><div id="vl"></div>');
-    if(!tab){let L=[];const play=i=>{if(L[i]){$('#mv').src=URL.createObjectURL(L[i]);$('#mv').play().catch(()=>{})}};
+    b.onclick=async e=>{const k=e.target.closest('[data-k]');if(!k)return;const v=await osPrompt('Event for '+k.dataset.k,S.ev[k.dataset.k]||'','Type an event (empty deletes it)');if(v===null)return;if(v.trim())S.ev[k.dataset.k]=v.trim();else delete S.ev[k.dataset.k];save();dr()}};dr()}
+function movies(b){const $=Q(b);let tab=0,rg='all',q='';const TB=['📺 Streaming','🎥 My videos','🆓 Free'];
+  const rows=()=>STREAM.filter(t=>(rg==='all'||t[5].includes('ww')||t[5].includes(rg))&&(t[1]+' '+t[6]).toLowerCase().includes(q.toLowerCase())).map(t=>`<div class="row" style="flex-wrap:wrap;gap:6px"><span style="display:flex;gap:10px;align-items:center"><span style="min-width:42px;height:42px;padding:0 6px;border-radius:10px;background:${t[3]};color:#fff;font:700 16px system-ui;display:flex;align-items:center;justify-content:center">${t[2]}</span><span><b>${esc(t[1])}</b><br><small style="opacity:.6">${esc(t[6])} · ${t[5].map(r=>RG[r]).join(', ')}</small>${t[7]?`<br><small style="opacity:.6">${esc(t[7])}</small>`:''}</span></span><span><button class="b" data-o="${t[4]}">Open ↗</button><button class="g" data-p="${t[0]}">${S.inst.includes(t[0])?'✔ Pinned':'📌 Pin'}</button></span></div>`).join('')||'<p class="m2">No services found.</p>';
+  const d=()=>{b.innerHTML='<div>'+TB.map((x,i)=>`<button class="${tab===i?'b':'g'}" data-t="${i}">${x}</button>`).join('')+'</div>'+
+    (tab===0?`<select id="rg"><option value="all">🌍 Everywhere (all services)</option>${Object.keys(RG).map(k=>`<option value="${k}" ${rg===k?'selected':''}>${RG[k]}</option>`).join('')}</select><input id="sq2" placeholder="Search streaming apps" value="${esc(q)}">${rows()}<div class="m2">Opens each service’s official site. You need your own account, and some are free with ads. What is available depends on your country. Tap 📌 Pin to put one on your home screen.</div>`
+    :tab===1?'<input type="file" id="vf" accept="video/*" multiple><video id="mv" controls playsinline style="margin-top:8px;min-height:160px"></video><div id="vl"></div>'
+    :FREE.map(f=>`<div class="row" data-u="${f[1]}" style="cursor:pointer"><span>${f[2]} ${f[0]}</span><span>↗</span></div>`).join('')+'<div class="m2">Opens in a new tab.</div>');
+    if(tab===0){$('#rg').onchange=e=>{rg=e.target.value;d()};$('#sq2').onchange=e=>{q=e.target.value;d()}}
+    if(tab===1){let L=[];const play=i=>{if(L[i]){$('#mv').src=URL.createObjectURL(L[i]);$('#mv').play().catch(()=>{})}};
       $('#vf').onchange=e=>{L=[...e.target.files];$('#vl').innerHTML=L.map((f,i)=>`<div class="row" data-i="${i}" style="cursor:pointer">🎬 ${esc(f.name)}</div>`).join('');play(0)};
       $('#vl').onclick=e=>{const r=e.target.closest('[data-i]');if(r)play(+r.dataset.i)}}
-    b.onclick=e=>{const t=e.target.dataset.t,r=e.target.closest('[data-u]');if(t!==undefined){tab=+t;d()}else if(r)window.open(r.dataset.u,'_blank')}};d()}
-function clock(b){let sw=0,run=0,last=0,tm=0;b.innerHTML='<h1 id="ck" style="text-align:center;font-weight:300;margin:16px 0"></h1><h3>Stopwatch</h3><h2 id="sw">0.0s</h2><button class="b" id="ss">Start</button><button class="g" id="sr">Reset</button><h3>Timer</h3><input id="tm" type="number" min="1" placeholder="Minutes"><button class="b" id="ts">Start timer</button><h2 id="tl"></h2>';
-  const iv=setInterval(()=>{if(!$('#ck')){clearInterval(iv);return}$('#ck').textContent=new Date().toLocaleTimeString();if(run){sw+=Date.now()-last;last=Date.now();$('#sw').textContent=(sw/1000).toFixed(1)+'s'}
-    if(tm){const r=Math.ceil((tm-Date.now())/1000);if(r<=0){tm=0;$('#tl').textContent='';navigator.vibrate&&navigator.vibrate([300,100,300]);alert('⏰ Time is up!')}else $('#tl').textContent=Math.floor(r/60)+':'+pad(r%60)}},100);
+    b.onclick=e=>{const t=e.target.dataset;if(t.t!==undefined){tab=+t.t;d()}else if(t.o)window.open(t.o,'_blank');
+      else if(t.p){S.inst=S.inst.includes(t.p)?S.inst.filter(i=>i!==t.p):S.inst.concat(t.p);save();grid();d()}
+      else{const r=e.target.closest('[data-u]');if(r)window.open(r.dataset.u,'_blank')}}};d()}
+function clock(b){const $=Q(b);let sw=0,run=0,last=0,tm=0;b.innerHTML='<h1 id="ck" style="text-align:center;font-weight:300;margin:16px 0"></h1><h3>Stopwatch</h3><h2 id="sw">0.0s</h2><button class="b" id="ss">Start</button><button class="g" id="sr">Reset</button><h3>Timer</h3><input id="tm" type="number" min="1" placeholder="Minutes"><button class="b" id="ts">Start timer</button><h2 id="tl"></h2>';
+  const iv=setInterval(()=>{if(!b.isConnected){clearInterval(iv);return}$('#ck').textContent=new Date().toLocaleTimeString();if(run){sw+=Date.now()-last;last=Date.now();$('#sw').textContent=(sw/1000).toFixed(1)+'s'}
+    if(tm){const r=Math.ceil((tm-Date.now())/1000);if(r<=0){tm=0;$('#tl').textContent='';navigator.vibrate&&navigator.vibrate([300,100,300]);notify('⏰ Timer','Time is up!','Clock');toast('⏰ Time is up!')}else $('#tl').textContent=Math.floor(r/60)+':'+pad(r%60)}},100);
   $('#ss').onclick=()=>{run=!run;last=Date.now();$('#ss').textContent=run?'Stop':'Start'};$('#sr').onclick=()=>{sw=0;run=0;$('#ss').textContent='Start';$('#sw').textContent='0.0s'};
   $('#ts').onclick=()=>{const m=+$('#tm').value;if(m>0)tm=Date.now()+m*60000}}
-function hyperai(b){b.innerHTML='<div id="cl" style="min-height:280px"></div><input id="ci" placeholder="Ask HyperAI…"><button class="b" id="cs">Send</button><div class="m2">Try: open camera · weather in Paris · timer 5 · 12*8 · what is a volcano · tell me a joke</div>';
-  const say=(t,me)=>{const c=$('#cl');if(!c)return;c.insertAdjacentHTML('beforeend',`<div class="msg ${me?'me':''}">${esc(t)}</div>`);$('#ab').scrollTop=99999};
+function hyperai(b){const $=Q(b);b.innerHTML='<div id="cl" style="min-height:280px"></div><input id="ci" placeholder="Ask HyperAI…"><button class="b" id="cs">Send</button><div class="m2">Try: open camera · weather in Paris · timer 5 · 12*8 · what is a volcano · tell me a joke</div>';
+  const say=(t,me)=>{const c=$('#cl');if(!c)return;c.insertAdjacentHTML('beforeend',`<div class="msg ${me?'me':''}">${esc(t)}</div>`);b.scrollTop=99999};
   say('Hi! I am HyperAI ⚡ I can open apps, set timers, do math, check weather and look things up.');
   const run=async()=>{const q=$('#ci').value.trim();if(!q)return;$('#ci').value='';say(q,1);say(await ai(q))};$('#cs').onclick=run;$('#ci').onkeydown=e=>e.key==='Enter'&&run()}
 async function ai(q){const l=q.toLowerCase().trim();let m;
@@ -305,7 +412,7 @@ async function ai(q){const l=q.toLowerCase().trim();let m;
   if(/\btime\b/.test(l))return 'It is '+new Date().toLocaleTimeString()+'.';
   if(/\b(date|today)\b/.test(l)&&!/weather/.test(l))return 'Today is '+new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'})+'.';
   if(/^[\d\s+\-*/().x×÷^%]+$/.test(l)&&/\d/.test(l)&&/[+\-*/x×÷^%]/.test(l)){try{return '= '+Function('return '+l.replace(/x|×/g,'*').replace(/÷/g,'/').replace(/\^/g,'**'))()}catch(e){return 'That math did not work.'}}
-  if(m=l.match(/timer (?:for )?(\d+)/)){const n=+m[1];setTimeout(()=>{alert('⏰ Timer done: '+n+' min');navigator.vibrate&&navigator.vibrate([300,100,300])},n*60000);return 'Timer set for '+n+' minute'+(n>1?'s':'')+' ⏱️ (keep this page open).'}
+  if(m=l.match(/timer (?:for )?(\d+)/)){const n=+m[1];setTimeout(()=>{notify('⏰ HyperAI timer','Timer done: '+n+' min','HyperAI');navigator.vibrate&&navigator.vibrate([300,100,300])},n*60000);return 'Timer set for '+n+' minute'+(n>1?'s':'')+' ⏱️ (keep this page open).'}
   if(/flashlight|torch/.test(l)){const o=!/off/.test(l);torch(o);return 'Flashlight '+(o?'on':'off')+' 🔦'}
   if(/dark mode/.test(l)){S.dark=/off|light/.test(l)?0:1;save();look();return 'Dark mode '+(S.dark?'on':'off')+' 🌙'}
   if(/eye care/.test(l)){S.eye=/off/.test(l)?0:1;save();look();return 'Eye care '+(S.eye?'on':'off')+' 👁'}
@@ -317,9 +424,9 @@ async function ai(q){const l=q.toLowerCase().trim();let m;
   const k=q.replace(/^(who|what|where|when|why|how)( is| are| was| were| do| does)?( a| an| the)?\s*/i,'').replace(/^(tell me about|explain)\s*/i,'').replace(/\?$/,'');
   try{const j=await(await fetch('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(k)+'&gsrlimit=1&prop=extracts&exintro=1&explaintext=1&exsentences=3&format=json&origin=*')).json();const p=j.query&&Object.values(j.query.pages)[0];if(p&&p.extract)return p.extract+' (Wikipedia)'}catch(e){}
   return 'I am not sure about that yet. Try “open camera”, “weather in Paris”, “timer 5” or a question like “what is a volcano”.'}
-function chat(b){S.chats=S.chats||{};S.me=S.me||Math.random().toString(36).slice(2,10);let es=null;
+function chat(b){const $=Q(b);S.chats=S.chats||{};S.me=S.me||Math.random().toString(36).slice(2,10);let es=null;
   Object.keys(S.chats).forEach(k=>{if(!/^hb-/.test(k))delete S.chats[k]});
-  const stop=()=>{if(es){es.close();es=null}};
+  const stop=()=>{if(es){es.close();es=null}};b.addEventListener('hb-kill',stop);
   const code=()=>'hb-'+Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>'abcdefghijklmnopqrstuvwxyz0123456789'[x%36]).join('');
   const L=()=>{stop();const ks=Object.keys(S.chats);
     b.innerHTML='<h3>💬 Chat rooms</h3><input id="rn" placeholder="Room name (e.g. Family)"><button class="b" id="rc">＋ New room</button><input id="rj" placeholder="Have a code? Paste it here"><button class="g" id="rjb">Join room</button>'+(ks.length?ks.map(k=>`<div class="row" data-k="${k}" style="cursor:pointer"><span>💬 ${esc(S.chats[k].n)}</span><small style="opacity:.6">${esc((S.chats[k].m.slice(-1)[0]||{}).t||'')}</small></div>`).join(''):'<p class="m2">No rooms yet. Make one and share its code with a friend who has HyperBolt OS.</p>')+'<h3>📲 Text a phone number</h3><input id="sn" placeholder="Phone number" inputmode="tel"><input id="st" placeholder="Message"><button class="g" id="ss2">Open SMS app</button>';
@@ -331,46 +438,185 @@ function chat(b){S.chats=S.chats||{};S.me=S.me||Math.random().toString(36).slice
     const msgs=()=>R.m.map(x=>`<div class="msg ${x.u===S.me?'me':''}"><small style="opacity:.7">${x.u===S.me?'You':esc(x.n)}</small><br>${esc(x.t)}</div>`).join('')||'<p class="m2">No messages yet. Say hi!</p>';
     b.innerHTML=`<button class="g" id="bk">← Rooms</button> <b>${esc(R.n)}</b><div class="m2">Share this code with your friend: <b>${c}</b> <button class="g" id="cp2">Copy</button><br>Anyone with the code can read this chat. Do not share personal information.</div><div id="cml" style="margin:10px 0;min-height:200px">${msgs()}</div><input id="mi" placeholder="Message"><button class="b" id="sd">Send</button><button class="g" id="dl">Leave room</button>`;
     $('#bk').onclick=L;$('#cp2').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(c).then(()=>toast('Code copied'));
-    $('#dl').onclick=()=>{if(confirm('Leave this room and delete its messages from this phone?')){delete S.chats[c];save();L()}};
+    $('#dl').onclick=async()=>{if(await osConfirm('Leave this room?','Its messages will be deleted from this phone.','LEAVE',true)){delete S.chats[c];save();L()}};
     const send=async()=>{const t=$('#mi').value.trim();if(!t)return;if(!navigator.onLine){toast('No internet');return}$('#mi').value='';
       try{const r=await fetch('https://ntfy.sh/'+c,{method:'POST',body:JSON.stringify({u:S.me,n:S.name||'Friend',t})});if(!r.ok)throw 0}catch(e){toast('Could not send. Try again.');$('#mi').value=t}};
     $('#sd').onclick=send;$('#mi').onkeydown=e=>e.key==='Enter'&&send();
     if(navigator.onLine){es=new EventSource('https://ntfy.sh/'+c+'/sse?since=12h');
-      es.onmessage=ev=>{if(!$('#cml')){stop();return}try{const j=JSON.parse(ev.data);if(j.event!=='message'||R.m.some(x=>x.id===j.id))return;const p=JSON.parse(j.message);R.m.push({id:j.id,u:p.u,n:p.n,t:p.t});if(R.m.length>200)R.m.shift();save();$('#cml').innerHTML=msgs();$('#ab').scrollTop=99999}catch(e){}}}};
+      es.onmessage=ev=>{if(!b.isConnected){stop();return}try{const j=JSON.parse(ev.data);if(j.event!=='message'||R.m.some(x=>x.id===j.id))return;const p=JSON.parse(j.message);R.m.push({id:j.id,u:p.u,n:p.n,t:p.t});if(p.u!==S.me&&!b.offsetParent)notify('💬 '+(p.n||'Friend'),p.t,'Chat');if(R.m.length>200)R.m.shift();save();$('#cml').innerHTML=msgs();b.scrollTop=99999}catch(e){}}}};
   L()}
-async function files(b){let F=(await DB.get('files'))||[],P=await getP(),RC=((await DB.get('recs'))||[]).length;
-  const d=()=>{b.innerHTML=`<div class="row"><span>🖼️ Gallery photos</span><b>${P.length}</b></div><div class="row"><span>📝 Notes</span><b>${S.note.length} chars</b></div><div class="row"><span>🎙️ Recordings</span><b>${RC}</b></div><h3>My files</h3><input type="file" id="ff" multiple><div class="m2">Files up to 3 MB are kept on your phone.</div>`+(F.length?F.map((f,i)=>`<div class="row"><span style="word-break:break-all">📄 ${esc(f.n)}<br><small style="opacity:.6">${(f.s/1024).toFixed(0)} KB</small></span><span><a class="g" href="${f.d}" download="${esc(f.n)}" style="text-decoration:none;display:inline-block;border-radius:12px;padding:8px 12px">⬇</a><button class="g" data-x="${i}">🗑</button></span></div>`).join(''):'<p class="m2">No files yet.</p>');
-    $('#ff').onchange=e=>{[...e.target.files].forEach(f=>{if(f.size>3e6){alert(f.name+' is bigger than 3 MB');return}const r=new FileReader();r.onload=async()=>{F.push({n:f.name,s:f.size,d:r.result});await DB.set('files',F);d()};r.readAsDataURL(f)})};
-    b.onclick=async e=>{const i=e.target.dataset.x;if(i!==undefined){F.splice(+i,1);await DB.set('files',F);d()}}};d()}
-function notes(b){b.innerHTML='<textarea id="nt" rows="14" placeholder="Write here…"></textarea>';$('#nt').value=S.note;$('#nt').oninput=e=>{S.note=e.target.value;save()}}
+async function files(b){const $=Q(b);let T=await fsLoad(),cwd='root',q='',sort='n',sel=null,mv=null,view=null;
+  const kids=id=>Object.values(T).filter(n=>n.p===id),save=()=>DB.set('fs',T);
+  const size=n=>n.d?kids(n.id).length+' items':n.s<1024?n.s+' B':n.s<1048576?(n.s/1024).toFixed(1)+' KB':(n.s/1048576).toFixed(1)+' MB';
+  const icon=nm=>{const x=ext(nm);return /^(png|jpe?g|gif|webp|svg|bmp)$/.test(x)?'🖼️':/^(mp4|webm|mov|m4v)$/.test(x)?'🎬':/^(mp3|wav|ogg|m4a|aac|flac)$/.test(x)?'🎵':x==='pdf'?'📕':/^html?$/.test(x)?'🌐':/^(c|cpp|cc|h|hpp|js|css|py|json)$/.test(x)?'🧾':'📄'};
+  const delTree=async id=>{for(const k of kids(id))await delTree(k.id);if(!T[id].d)await DB.del('b:'+id);delete T[id]};
+  const copyTree=async(id,pid,nm)=>{const n=T[id],nid=uid();T[nid]={...n,id:nid,p:pid,n:nm||n.n,m:Date.now()};if(n.d){for(const k of kids(id))await copyTree(k.id,nid)}else await DB.set('b:'+nid,await DB.get('b:'+id));return nid};
+  const isIn=(fid,nid)=>{for(let n=T[fid];n;n=T[n.p])if(n.id===nid)return true;return false};
+  const acts=n=>`<div style="width:100%"><button class="g" data-x="ren">✏ Rename</button><button class="g" data-x="cp">⧉ Copy</button><button class="g" data-x="mv">➡ Move</button>${n.d?'':'<button class="g" data-x="dl">⬇ Download</button>'}<button class="g" data-x="info">ℹ Info</button><button class="g" data-x="del">🗑 Delete</button></div>`;
+  const render=async()=>{
+    if(view)return renderView();
+    if(mv){const fs=Object.values(T).filter(n=>n.d&&!isIn(n.id,mv.id));b.innerHTML=`<div class="m2">${mv.copy?'Copy':'Move'} “${esc(T[mv.id].n)}” to:</div>`+fs.map(f=>`<button class="g" data-to="${f.id}" style="display:block;width:100%;text-align:left">📁 ${esc(pathOf(T,f.id))}</button>`).join('')+'<button class="b" data-a="cancel">Cancel</button>';return}
+    const P=await getP(),R=((await DB.get('recs'))||[]).length;
+    const L=q?Object.values(T).filter(n=>n.id!=='root'&&n.n.toLowerCase().includes(q.toLowerCase())):kids(cwd);
+    L.sort((a,c)=>(c.d?1:0)-(a.d?1:0)||(sort==='s'?(c.s||0)-(a.s||0):sort==='m'?c.m-a.m:a.n.localeCompare(c.n)));
+    const used=Object.values(T).reduce((a,n)=>a+(n.s||0),0),nf=Object.values(T).filter(n=>!n.d).length;
+    b.innerHTML=`<div class="m2">${esc(pathOf(T,cwd))}</div><div>${cwd!=='root'?'<button class="g" data-a="up">⬆ Up</button>':''}<button class="g" data-a="nf">📁＋ Folder</button><button class="g" data-a="nt">📄＋ Text file</button><button class="g" data-a="imp">⬇ Import</button></div><input type="file" id="ff" multiple style="display:none"><input id="fq" placeholder="Search files" value="${esc(q)}"><div class="m2">Sort: <a data-s="n">name</a> · <a data-s="m">newest</a> · <a data-s="s">size</a></div>`+
+      (cwd==='root'&&!q?`<div class="row" data-a="gal" style="cursor:pointer"><span>🖼️ Gallery photos</span><b>${P.length}</b></div><div class="row" data-a="rec" style="cursor:pointer"><span>🎙️ Recordings</span><b>${R}</b></div>`:'')+
+      L.map(n=>`<div class="row" style="flex-wrap:wrap;gap:6px"><span style="word-break:break-all;cursor:pointer;flex:1" data-o="${n.id}">${n.d?'📁':icon(n.n)} ${esc(n.n)}<br><small style="opacity:.6">${size(n)}${q?' · '+esc(pathOf(T,n.p)):''}</small></span><button class="g" data-m="${n.id}">⋯</button>${sel===n.id?acts(n):''}</div>`).join('')+(L.length?'':'<p class="m2">Empty.</p>')+`<div class="m2">${nf} files · ${(used/1048576).toFixed(2)} MB used</div>`};
+  const renderView=async()=>{const n=view,bl=await DB.get('b:'+n.id),x=ext(n.n);if(!bl){view=null;return render()}const url=URL.createObjectURL(bl);let body='',txt=null;
+    if(/^(png|jpe?g|gif|webp|svg|bmp|avif)$/.test(x))body=`<img src="${url}" style="max-width:100%;border-radius:10px">`;
+    else if(/^(mp4|webm|mov|m4v|ogv)$/.test(x))body=`<video src="${url}" controls playsinline style="width:100%"></video>`;
+    else if(/^(mp3|wav|ogg|m4a|aac|flac)$/.test(x))body=`<audio src="${url}" controls style="width:100%"></audio>`;
+    else if(x==='pdf')body=`<iframe src="${url}" style="width:100%;height:380px;border:0"></iframe>`;
+    else if(/^(txt|md|c|cpp|cc|cxx|h|hpp|js|css|json|py|csv|html?|xml|log|ini|java|sh)$/.test(x)||(bl.type||'').startsWith('text')){txt=await bl.text();body=`<textarea id="fe" rows="12" spellcheck="false" style="font-family:monospace;font-size:12px">${esc(txt)}</textarea>`}
+    else body='<p class="m2">No preview for this file type. You can download it.</p>';
+    const isH=/^html?$/.test(x),isC=/^(c|cpp|cc|cxx|h|hpp)$/.test(x);
+    b.innerHTML=`<button class="g" data-a="back">← Back</button> <b>${esc(n.n)}</b><div class="m2">${size(n)}</div>${body}<div>${txt!==null?'<button class="b" data-a="sv">💾 Save</button>':''}${isH?'<button class="g" data-a="run">▶ Run here</button><button class="g" data-a="bootf">⏻ Boot as OS</button>':''}<button class="g" data-a="dlv">⬇ Download</button></div>${isC?'<div class="m2">C++ files can be edited here. They are built and run by the C++ edition of HyperBolt, not by a browser.</div>':''}<div id="fr"></div>`;
+    b.onclick=async e=>{const a=e.target.dataset.a;if(!a)return;
+      if(a==='back'){view=null;b.onclick=main;render()}
+      else if(a==='sv'){const nb=new Blob([$('#fe').value],{type:bl.type||'text/plain'});await DB.set('b:'+n.id,nb);n.s=nb.size;n.m=Date.now();await save();toast('Saved')}
+      else if(a==='run'){const fr=document.createElement('iframe');fr.setAttribute('sandbox','allow-scripts allow-forms allow-modals');fr.srcdoc=$('#fe')?$('#fe').value:txt;fr.style.cssText='width:100%;height:300px;border:1px solid #8884;border-radius:10px;background:#fff;margin-top:8px';$('#fr').replaceChildren(fr)}
+      else if(a==='bootf')bootInto($('#fe')?$('#fe').value:txt,n.n,false);
+      else if(a==='dlv'){const l=document.createElement('a');l.href=url;l.download=n.n;l.click()}}};
+  const main=async e=>{const t=e.target,a=t.dataset.a,s=t.dataset.s,o=t.dataset.o,m=t.dataset.m,x=t.dataset.x,to=t.dataset.to,row=t.closest('[data-a]');
+    if(to){if(mv.copy)await copyTree(mv.id,to,T[mv.id].n+(T[mv.id].p===to?' copy':''));else{T[mv.id].p=to;T[mv.id].m=Date.now()}await save();mv=null;sel=null;return render()}
+    if(s){sort=s;return render()}
+    if(m){sel=sel===m?null:m;return render()}
+    if(x){const n=T[sel];if(!n)return;
+      if(x==='ren'){const nn=await osPrompt('Rename',n.n,'New name');if(nn&&nn.trim()){n.n=nn.trim();n.m=Date.now();await save()}}
+      else if(x==='cp'||x==='mv'){mv={id:n.id,copy:x==='cp'};return render()}
+      else if(x==='dl'){const l=document.createElement('a');l.href=URL.createObjectURL(await DB.get('b:'+n.id));l.download=n.n;l.click()}
+      else if(x==='info')await osAlert(n.n,(n.d?'Folder':'Type: '+(n.t||ext(n.n)||'unknown'))+'\nSize: '+size(n)+'\nModified: '+new Date(n.m).toLocaleString()+'\nPath: '+pathOf(T,n.id));
+      else if(x==='del'&&await osConfirm('Delete “'+n.n+'”?',n.d?'This folder and everything inside it will be deleted.':'This file will be deleted.','DELETE',true)){await delTree(n.id);await save()}
+      sel=null;return render()}
+    if(o){const n=T[o];if(n.d){cwd=n.id;q='';sel=null}else{view=n}return render()}
+    const act=a||(row&&row.dataset.a);
+    if(act==='up'){cwd=T[cwd].p||'root';sel=null}
+    else if(act==='cancel')mv=null;
+    else if(act==='nf'){const nm=await osPrompt('New folder','','Folder name');if(nm&&nm.trim()){const id=uid();T[id]={id,n:nm.trim(),p:cwd,d:1,m:Date.now()};await save()}}
+    else if(act==='nt'){const nm=await osPrompt('New text file','note.txt','File name');if(nm&&nm.trim()){const id=await addTo(T,cwd,nm.trim(),new Blob([''],{type:'text/plain'}));await save();view=T[id]}}
+    else if(act==='imp'){$('#ff').click();return}
+    else if(act==='gal'){openApp(all().find(z=>z[0]==='Gallery'));return}
+    else if(act==='rec'){const r=X.find(z=>z[4]==='rec');if(!S.inst.includes('rec')){S.inst.push('rec');save();grid()}openApp(r);return}
+    else return;render()};
+  b.onclick=main;
+  b.addEventListener('change',async e=>{if(e.target.id==='ff'){for(const f of e.target.files){if(f.size>50e6){await osAlert('File too big',f.name+' is bigger than 50 MB');continue}await addTo(T,cwd,f.name,f)}await save();render()}});
+  b.addEventListener('input',e=>{if(e.target.id==='fq'){q=e.target.value;const p=e.target.selectionStart;render().then(()=>{const i=$('#fq');if(i){i.focus();i.setSelectionRange(p,p)}})}});
+  render()}
+function notes(b){const $=Q(b);b.innerHTML='<textarea id="nt" rows="14" placeholder="Write here…"></textarea>';$('#nt').value=S.note;$('#nt').oninput=e=>{S.note=e.target.value;save()}}
 
 // ===== Store apps (get them from HyperBolt Store) =====
-function paint(b){b.innerHTML='<canvas id="pc" width="320" height="380" style="width:100%;border:1px solid #8884;border-radius:12px;touch-action:none"></canvas><div><input type="color" id="pk" value="#e63946" style="width:60px;height:40px"> <input type="range" id="pw" min="2" max="24" value="6" style="width:30%"><button class="g" id="pcl">Clear</button><button class="b" id="psv">Save</button></div>';
+function paint(b){const $=Q(b);b.innerHTML='<canvas id="pc" width="320" height="380" style="width:100%;border:1px solid #8884;border-radius:12px;touch-action:none"></canvas><div><input type="color" id="pk" value="#e63946" style="width:60px;height:40px"> <input type="range" id="pw" min="2" max="24" value="6" style="width:30%"><button class="g" id="pcl">Clear</button><button class="b" id="psv">Save</button></div>';
   const c=$('#pc'),x=c.getContext('2d');x.lineCap='round';x.lineJoin='round';let d=0;const wipe=()=>{x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)};wipe();
   const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
   c.onpointerdown=e=>{d=1;const p=pos(e);x.beginPath();x.moveTo(p[0],p[1]);c.setPointerCapture(e.pointerId)};
   c.onpointermove=e=>{if(!d)return;const p=pos(e);x.strokeStyle=$('#pk').value;x.lineWidth=$('#pw').value;x.lineTo(p[0],p[1]);x.stroke()};c.onpointerup=()=>d=0;
-  $('#pcl').onclick=wipe;$('#psv').onclick=async()=>{const P=await getP();P.push(c.toDataURL('image/jpeg',.8));await DB.set('photos',P);alert('Saved to Gallery!')}}
-async function rec(b){let R=(await DB.get('recs'))||[],mr,ch=[];
+  $('#pcl').onclick=wipe;$('#psv').onclick=async()=>{const P=await getP();P.push(c.toDataURL('image/jpeg',.8));await DB.set('photos',P);toast('Saved to Gallery')}}
+async function rec(b){const $=Q(b);let R=(await DB.get('recs'))||[],mr,ch=[];
+  b.addEventListener('hb-kill',()=>{if(mr&&mr.state==='recording')mr.stop()});   // closing the app ends the recording and turns the mic off
   b.innerHTML='<div style="text-align:center;margin-top:10px"><button class="b" id="rb" style="font-size:40px;border-radius:50%;width:110px;height:110px">⏺</button><p id="rm">Tap to record</p></div><div id="rl"></div>';
   const list=()=>{$('#rl').innerHTML=R.length?R.map((r,i)=>`<div class="row" style="flex-wrap:wrap"><small>${esc(r.t)}</small><button class="g" data-x="${i}">🗑</button><audio controls src="${URL.createObjectURL(r.b)}" style="width:100%"></audio></div>`).join(''):'<p class="m2">No recordings yet.</p>'};list();
   $('#rl').onclick=async e=>{const x=e.target.dataset.x;if(x!==undefined){R.splice(+x,1);await DB.set('recs',R);list()}};
   $('#rb').onclick=async()=>{if(mr&&mr.state==='recording'){mr.stop();return}
-    try{const st=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(st);ch=[];mr.ondataavailable=e=>ch.push(e.data);
-      mr.onstop=async()=>{st.getTracks().forEach(t=>t.stop());R.unshift({t:new Date().toLocaleString(),b:new Blob(ch,{type:mr.mimeType})});await DB.set('recs',R);list();$('#rb').textContent='⏺';$('#rm').textContent='Saved. Tap to record again'};
+    try{const st=await navigator.mediaDevices.getUserMedia({audio:true});if(!b.isConnected){st.getTracks().forEach(t=>t.stop());return}mr=new MediaRecorder(st);ch=[];mr.ondataavailable=e=>ch.push(e.data);
+      mr.onstop=async()=>{st.getTracks().forEach(t=>t.stop());R.unshift({t:new Date().toLocaleString(),b:new Blob(ch,{type:mr.mimeType})});await DB.set('recs',R);list();if(!b.offsetParent)notify('🎙️ Recording saved','Your recording was saved.','Voice Recorder');$('#rb').textContent='⏺';$('#rm').textContent='Saved. Tap to record again'};
       mr.start();$('#rb').textContent='⏹';$('#rm').textContent='Recording… tap to stop'}catch(e){$('#rm').textContent='Microphone blocked or missing.'}}}
-function music(b){let L=[];b.innerHTML='<input type="file" id="mf" accept="audio/*" multiple><div id="ml"></div><audio id="au" controls style="width:100%;margin-top:10px"></audio>';
+function music(b){const $=Q(b);let L=[];b.addEventListener('hb-kill',()=>{const a=$('#au');if(a)a.pause()});b.innerHTML='<input type="file" id="mf" accept="audio/*" multiple><div id="ml"></div><audio id="au" controls style="width:100%;margin-top:10px"></audio>';
   $('#mf').onchange=e=>{L=[...e.target.files];$('#ml').innerHTML=L.map((f,i)=>`<div class="row" data-i="${i}" style="cursor:pointer">🎵 ${esc(f.name)}</div>`).join('')};
   $('#ml').onclick=e=>{const r=e.target.closest('[data-i]');if(r){const a=$('#au');a.src=URL.createObjectURL(L[+r.dataset.i]);a.play()}}}
-function maps(b){if(offline(b))return;b.innerHTML='<input id="mq" placeholder="Search a place"><button class="b" id="mg">Search</button><button class="g" id="mh">📍 Me</button><iframe id="mfr" style="width:100%;height:400px;border:0;border-radius:12px;margin-top:8px"></iframe><div class="m2" id="mt">Map by OpenStreetMap</div>';
+function maps(b){const $=Q(b);if(offline(b))return;b.innerHTML='<input id="mq" placeholder="Search a place"><button class="b" id="mg">Search</button><button class="g" id="mh">📍 Me</button><iframe id="mfr" style="width:100%;height:400px;border:0;border-radius:12px;margin-top:8px"></iframe><div class="m2" id="mt">Map by OpenStreetMap</div>';
   const go=(la,lo,z)=>$('#mfr').src=`https://www.openstreetmap.org/export/embed.html?bbox=${lo-z},${la-z},${lo+z},${la+z}&layer=mapnik&marker=${la},${lo}`;
   $('#mg').onclick=async()=>{const q=$('#mq').value.trim();if(!q)return;try{const r=await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q))).json();r[0]?go(+r[0].lat,+r[0].lon,.02):$('#mt').textContent='Place not found'}catch(e){$('#mt').textContent='Could not search.'}};
   $('#mh').onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>go(p.coords.latitude,p.coords.longitude,.01),()=>$('#mt').textContent='Location not allowed'):0;go(20.5,78.9,12)}
-function todo(b){S.todo=S.todo||[];const d=()=>{b.innerHTML='<input id="ti" placeholder="New task"><button class="b" id="ta">Add</button>'+(S.todo.length?S.todo.map((t,i)=>`<div class="row"><label style="margin:0"><input type="checkbox" data-i="${i}" ${t.d?'checked':''}> <span style="${t.d?'text-decoration:line-through;opacity:.5':''}">${esc(t.t)}</span></label><button class="g" data-x="${i}">🗑</button></div>`).join(''):'<p class="m2">Nothing to do 🎉</p>');
+function todo(b){const $=Q(b);S.todo=S.todo||[];const d=()=>{b.innerHTML='<input id="ti" placeholder="New task"><button class="b" id="ta">Add</button>'+(S.todo.length?S.todo.map((t,i)=>`<div class="row"><label style="margin:0"><input type="checkbox" data-i="${i}" ${t.d?'checked':''}> <span style="${t.d?'text-decoration:line-through;opacity:.5':''}">${esc(t.t)}</span></label><button class="g" data-x="${i}">🗑</button></div>`).join(''):'<p class="m2">Nothing to do 🎉</p>');
   $('#ta').onclick=()=>{const v=$('#ti').value.trim();if(v){S.todo.push({t:v,d:0});save();d()}};
   b.onclick=e=>{const i=e.target.dataset.i,x=e.target.dataset.x;if(i!==undefined){S.todo[+i].d=e.target.checked;save();d()}else if(x!==undefined){S.todo.splice(+x,1);save();d()}}};d()}
-const W=(id,n,i,url,d,fr)=>[n,i,b=>{if(offline(b))return;b.innerHTML=`<div style="text-align:center;margin:16px 0"><div style="font-size:56px">${i}</div><h2>${esc(n)}</h2><button class="b" id="wo">Open ↗</button></div>`+(fr?`<iframe src="${url}" style="width:100%;height:400px;border:1px solid #8884;border-radius:10px;background:#fff"></iframe>`:'<div class="m2" style="text-align:center">Opens in a new tab.</div>');
-  $('#wo').onclick=()=>window.open(url,'_blank');if(!fr)window.open(url,'_blank')},'#ffffff33',id,'Websites',d];
+const W=(id,n,i,url,d,fr,cat)=>[n,i,b=>{const $=Q(b);b.innerHTML=`<div style="text-align:center;margin:16px 0"><div style="font-size:56px">${i}</div><h2>${esc(n)}</h2><div class="m2">${esc(url.replace(/^https?:\/\//,''))}</div><button class="b" id="wb">🌐 Open in HyperBolt Browser</button><button class="g" id="wo">↗ New tab</button></div>`;
+  $('#wb').onclick=()=>openInBrowser(url);$('#wo').onclick=()=>window.open(url,'_blank')},'#ffffff33',id,cat||'Websites',d];
+
+// ===== 3.6: new apps =====
+function contacts(b){const $=Q(b);S.contacts=S.contacts||[];let q='';
+  const d=()=>{const L=S.contacts.map((c,i)=>({...c,i})).filter(c=>(c.n+c.p+(c.e||'')).toLowerCase().includes(q.toLowerCase())).sort((a,c)=>a.n.localeCompare(c.n));
+    b.innerHTML=`<input id="cq" placeholder="Search contacts" value="${esc(q)}"><h3>＋ New contact</h3><input id="cn" placeholder="Name"><input id="cp" placeholder="Phone" inputmode="tel"><input id="ce" placeholder="Email" type="email"><button class="b" id="ca">Add contact</button><h3>${L.length} contact${L.length===1?'':'s'}</h3>`+
+    (L.map(c=>`<div class="row" style="flex-wrap:wrap;gap:6px"><span>👤 <b>${esc(c.n)}</b><br><small style="opacity:.6">${esc(c.p||'')} ${esc(c.e||'')}</small></span><span>${c.p?`<a class="g" href="tel:${encodeURIComponent(c.p)}" style="text-decoration:none;display:inline-block;border-radius:12px;padding:8px 10px">📞</a><a class="g" href="sms:${encodeURIComponent(c.p)}" style="text-decoration:none;display:inline-block;border-radius:12px;padding:8px 10px">💬</a>`:''}${c.e?`<a class="g" href="mailto:${encodeURIComponent(c.e)}" style="text-decoration:none;display:inline-block;border-radius:12px;padding:8px 10px">✉</a>`:''}<button class="g" data-e="${c.i}">✏</button><button class="g" data-x="${c.i}">🗑</button></span></div>`).join('')||'<p class="m2">No contacts yet.</p>');
+    $('#ca').onclick=()=>{const n=$('#cn').value.trim();if(!n){toast('Enter a name');return}S.contacts.push({n,p:$('#cp').value.trim(),e:$('#ce').value.trim()});save();d()};
+    $('#cq').oninput=e=>{q=e.target.value;const p=e.target.selectionStart;d();const i=$('#cq');i.focus();i.setSelectionRange(p,p)}};
+  b.onclick=async e=>{const x=e.target.dataset.x,ed=e.target.dataset.e;if(x!==undefined&&await osConfirm('Delete this contact?','','DELETE',true)){S.contacts.splice(+x,1);save();d()}
+    else if(ed!==undefined){const c=S.contacts[+ed],n=await osPrompt('Name',c.n,'Name');if(n===null)return;const p=await osPrompt('Phone',c.p||'','Phone'),m=await osPrompt('Email',c.e||'','Email');c.n=n||c.n;c.p=p||'';c.e=m||'';save();d()}};d()}
+function email(b){const $=Q(b);S.contacts=S.contacts||[];
+  b.innerHTML=`<div class="m2">A web page cannot sign in to an email server, so this app writes your message and sends it with the email app or website you choose. (The C++ edition can send and read mail directly.)</div><select id="ec"><option value="">Pick a contact…</option>${S.contacts.filter(c=>c.e).map(c=>`<option value="${esc(c.e)}">${esc(c.n)} — ${esc(c.e)}</option>`).join('')}</select><input id="eto" placeholder="To" type="email"><input id="esu" placeholder="Subject"><textarea id="ebd" rows="7" placeholder="Message"></textarea><div><button class="b" id="eap">✉ Send with my email app</button></div><div class="m2">Or write it on a website:</div><div><button class="g" data-p="g">Gmail</button><button class="g" data-p="o">Outlook</button><button class="g" data-p="y">Yahoo</button></div><div class="m2">Check your mail:</div><div><button class="g" data-i="https://mail.google.com">Gmail inbox</button><button class="g" data-i="https://outlook.live.com/mail/">Outlook inbox</button><button class="g" data-i="https://mail.yahoo.com">Yahoo inbox</button></div>`;
+  $('#ec').onchange=e=>{if(e.target.value)$('#eto').value=e.target.value};
+  const f=()=>({to:$('#eto').value.trim(),su:$('#esu').value,bd:$('#ebd').value});
+  $('#eap').onclick=()=>{const m=f();if(!m.to){toast('Enter who it is for');return}location.href='mailto:'+encodeURIComponent(m.to)+'?subject='+encodeURIComponent(m.su)+'&body='+encodeURIComponent(m.bd)};
+  b.addEventListener('click',e=>{const p=e.target.dataset.p,i=e.target.dataset.i,m=f();if(i)window.open(i,'_blank');else if(p){const E=encodeURIComponent;window.open(p==='g'?`https://mail.google.com/mail/?view=cm&fs=1&to=${E(m.to)}&su=${E(m.su)}&body=${E(m.bd)}`:p==='o'?`https://outlook.live.com/mail/0/deeplink/compose?to=${E(m.to)}&subject=${E(m.su)}&body=${E(m.bd)}`:`https://compose.mail.yahoo.com/?to=${E(m.to)}&subject=${E(m.su)}&body=${E(m.bd)}`,'_blank')}})}
+function network(b){const $=Q(b);const c=navigator.connection||{};
+  b.innerHTML=`<div class="row"><span>Status</span><b id="ns"></b></div><div class="row"><span>Connection type</span><b>${c.type||'unknown'}</b></div><div class="row"><span>Speed class</span><b>${c.effectiveType||'unknown'}</b></div><div class="row"><span>Estimated downlink</span><b>${c.downlink?c.downlink+' Mbit/s':'unknown'}</b></div><div class="row"><span>Estimated delay</span><b>${c.rtt!=null?c.rtt+' ms':'unknown'}</b></div><div class="row"><span>Data saver</span><b>${c.saveData?'on':'off'}</b></div><button class="b" id="ntt">Test connection</button><div id="nr" class="m2"></div><h3>Wi-Fi</h3><div class="m2">A web page cannot list nearby Wi-Fi networks or type in a Wi-Fi password. Only the phone's own system can. The C++ edition does both for real on Linux and Android Termux.</div><button class="g" id="nw">Try opening the phone's Wi-Fi settings</button><div class="m2">This works on some Android phones only.</div>`;
+  const st=()=>{$('#ns').textContent=navigator.onLine?'📶 Online':'📵 Offline'};st();addEventListener('online',st);addEventListener('offline',st);
+  $('#ntt').onclick=async()=>{const r=$('#nr');if(!navigator.onLine){r.textContent='You are offline.';return}r.textContent='Testing…';const t=performance.now();
+    try{await fetch('https://www.gstatic.com/generate_204',{mode:'no-cors',cache:'no-store'});r.textContent='✔ Reached the internet in '+Math.round(performance.now()-t)+' ms'}catch(e){r.textContent='Could not reach the internet.'}};
+  $('#nw').onclick=()=>{location.href='intent:#Intent;action=android.settings.WIFI_SETTINGS;end'}}
+function sensors(b){const $=Q(b);let run=0,got=0;
+  b.innerHTML=`<div style="text-align:center"><div style="width:150px;height:150px;margin:10px auto;border:3px solid var(--ac);border-radius:50%;position:relative"><b style="position:absolute;top:2px;left:67px">N</b><div id="nd" style="position:absolute;left:50%;top:14px;width:4px;height:60px;margin-left:-2px;background:#e63946;border-radius:2px;transform-origin:50% 61px"></div></div><h2 id="hd">—</h2></div><div class="row"><span>Tilt front/back</span><b id="tb">—</b></div><div class="row"><span>Tilt left/right</span><b id="tg">—</b></div><div class="row"><span>Acceleration</span><b id="ac">—</b></div><button class="b" id="ss">Start sensors</button><div class="m2" id="sm">Compass, tilt and motion come from your phone's real sensors.</div>`;
+  const dir=h=>['N','NE','E','SE','S','SW','W','NW'][Math.round(h/45)%8];
+  const oh=e=>{const h=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.absolute&&e.alpha!=null?(360-e.alpha)%360:null);if(h==null&&e.beta==null)return;got=1;if(h!=null){$('#hd').textContent=Math.round(h)+'° '+dir(h);$('#nd').style.transform='rotate('+(-h)+'deg)'}if(e.beta!=null){$('#tb').textContent=e.beta.toFixed(0)+'°';$('#tg').textContent=e.gamma.toFixed(0)+'°'}};
+  const mh=e=>{const a=e.accelerationIncludingGravity;if(a&&a.x!=null){got=1;$('#ac').textContent=[a.x,a.y,a.z].map(v=>(v||0).toFixed(1)).join(' , ')+' m/s²'}};
+  const add=()=>{addEventListener('deviceorientationabsolute',oh);addEventListener('deviceorientation',oh);addEventListener('devicemotion',mh)},rm=()=>{removeEventListener('deviceorientationabsolute',oh);removeEventListener('deviceorientation',oh);removeEventListener('devicemotion',mh)};
+  $('#ss').onclick=async()=>{try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){$('#sm').textContent='Permission was not granted.';return}}}catch(e){}
+    rm();add();run=1;got=0;$('#ss').textContent='Sensors running';setTimeout(()=>{if(!got&&b.isConnected)$('#sm').textContent='No motion sensors found on this device or browser.'},1800)};
+  b.addEventListener('hb-bg',()=>{rm()});b.addEventListener('hb-kill',()=>{rm();run=0});b.addEventListener('hb-fg',()=>{if(run){rm();add()}})}
+function qr(b){const $=Q(b);let st=null,iv=null;
+  if(!('BarcodeDetector' in window)){b.innerHTML='<p>Your browser cannot read QR codes. Try Chrome on Android.</p>';return}
+  b.innerHTML='<video id="qv" autoplay playsinline muted style="width:100%;border-radius:12px;background:#000;min-height:260px"></video><div id="qr" class="m2">Point the camera at a QR code.</div><div id="qa"></div>';
+  const det=new BarcodeDetector({formats:['qr_code']});
+  const stop=()=>{clearInterval(iv);if(st){st.getTracks().forEach(x=>x.stop());st=null}};
+  const start=async()=>{stop();try{const m=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});if(!b.isConnected||!b.offsetParent){m.getTracks().forEach(x=>x.stop());return}st=m;$('#qv').srcObject=m;
+    iv=setInterval(async()=>{if(!b.isConnected){stop();return}try{const r=await det.detect($('#qv'));if(r.length){const v=r[0].rawValue;if($('#qr').textContent!==v){$('#qr').textContent=v;$('#qa').innerHTML=(/^https?:/.test(v)?`<button class="b" data-u="${esc(v)}">Open ↗</button>`:'')+'<button class="g" data-c="1">Copy</button>';navigator.vibrate&&navigator.vibrate(40)}}}catch(e){}},400)}catch(e){$('#qr').textContent='Camera blocked or missing.'}};
+  b.addEventListener('hb-bg',stop);b.addEventListener('hb-kill',stop);b.addEventListener('hb-fg',start);
+  b.onclick=e=>{const u=e.target.dataset.u;if(u)window.open(u,'_blank');else if(e.target.dataset.c){navigator.clipboard&&navigator.clipboard.writeText($('#qr').textContent).then(()=>toast('Copied'))}};start()}
+function units(b){const $=Q(b);
+  const U={Length:{m:1,km:1000,cm:.01,mm:.001,mile:1609.344,yard:.9144,foot:.3048,inch:.0254},Mass:{kg:1,g:.001,mg:1e-6,pound:.45359237,ounce:.0283495},Speed:{'m/s':1,'km/h':1/3.6,mph:.44704,knot:.514444},Data:{B:1,KB:1024,MB:1048576,GB:1073741824,TB:1099511627776},Time:{second:1,minute:60,hour:3600,day:86400,week:604800},Temperature:{'°C':1,'°F':1,K:1}};
+  b.innerHTML=`<select id="uc">${Object.keys(U).map(k=>`<option>${k}</option>`).join('')}</select><input id="uv" type="number" value="1" step="any"><select id="uf"></select><div class="m2">converts to</div><select id="ut"></select><h2 id="ur" style="margin-top:12px"></h2>`;
+  const fill=()=>{const k=$('#uc').value,ks=Object.keys(U[k]);$('#uf').innerHTML=ks.map(x=>`<option>${x}</option>`).join('');$('#ut').innerHTML=ks.map((x,i)=>`<option ${i===1?'selected':''}>${x}</option>`).join('');calc()};
+  const calc=()=>{const k=$('#uc').value,v=parseFloat($('#uv').value),f=$('#uf').value,t=$('#ut').value;if(isNaN(v)){$('#ur').textContent='';return}let r;
+    if(k==='Temperature'){const c=f==='°C'?v:f==='°F'?(v-32)*5/9:v-273.15;r=t==='°C'?c:t==='°F'?c*9/5+32:c+273.15}else r=v*U[k][f]/U[k][t];
+    $('#ur').textContent=(+r.toPrecision(8))+' '+t};
+  $('#uc').onchange=fill;['#uv','#uf','#ut'].forEach(s=>$(s).oninput=calc);$('#uf').onchange=calc;$('#ut').onchange=calc;fill()}
+function htmlopener(b){const $=Q(b);
+  const TPL={'Hello':{h:'<h1 id="t">Hello HyperBolt!</h1>\n<button id="b">Click me</button>',c:'body{font-family:sans-serif;text-align:center;padding:20px}\nh1{color:#e63946}\nbutton{font-size:18px;padding:10px 18px}',j:"document.getElementById('b').onclick=function(){\n  document.getElementById('t').textContent='You clicked!';\n  console.log('button clicked');\n};"},
+    'Counter':{h:'<h2>Counter: <span id="n">0</span></h2>\n<button id="p">+1</button> <button id="m">-1</button>',c:'body{font-family:sans-serif;text-align:center}\nbutton{font-size:22px;margin:6px}',j:"var n=0,el=document.getElementById('n');\ndocument.getElementById('p').onclick=function(){el.textContent=++n};\ndocument.getElementById('m').onclick=function(){el.textContent=--n};"},
+    'Animation':{h:'<div id="ball"></div>',c:'body{margin:0;background:#123}\n#ball{width:60px;height:60px;border-radius:50%;background:#ffd400;position:absolute;animation:go 2s ease-in-out infinite alternate}\n@keyframes go{from{left:10px;top:20px}to{left:220px;top:160px}}',j:"console.log('CSS animation running');"}};
+  const E={h:TPL.Hello.h,c:TPL.Hello.c,j:TPL.Hello.j,md:'# Hello\n\nThis is **Markdown** with a list:\n\n- item one\n- item two\n\nand `code` and [a link](https://example.com)',json:'{"name":"HyperBolt","version":"3.7.1","tags":["os","html"]}',csv:'name,score\nAda,95\nLinus,88',svg:'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="120"><rect width="200" height="120" fill="#123"/><circle cx="100" cy="60" r="40" fill="#ffd400"/></svg>'};
+  let mode='web',tab='h',fr=null;
+  const key=()=>mode==='web'?tab:mode;
+  const mdHtml=src=>{let t=esc(src);const bl=[];t=t.replace(/```([\s\S]*?)```/g,(m,c)=>{bl.push('<pre>'+c+'</pre>');return '\u0000'+(bl.length-1)+'\u0000'});
+    t=t.replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank">$1</a>').replace(/^[-*] (.*)$/gm,'<li>$1</li>').replace(/(<li>.*<\/li>\n?)+/g,m=>'<ul>'+m+'</ul>').replace(/\n{2,}/g,'<br><br>');
+    return t.replace(/\u0000(\d+)\u0000/g,(m,i)=>bl[i])};
+  const csvRows=src=>{const rows=[];let r=[],c='',q=false;for(let i=0;i<src.length;i++){const ch=src[i];if(q){if(ch==='"'&&src[i+1]==='"'){c+='"';i++}else if(ch==='"')q=false;else c+=ch}else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&src[i+1]==='\n')i++;r.push(c);c='';rows.push(r);r=[]}else c+=ch}if(c||r.length){r.push(c);rows.push(r)}return rows};
+  const webDoc=()=>`<!doctype html><html><head><meta charset="utf-8"><style>${E.c}</style></head><body>${E.h}<script>(function(){var P=function(t,a){try{parent.postMessage({hbcon:t,msg:Array.prototype.map.call(a,function(x){try{return typeof x==='object'?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(' ')},'*')}catch(e){}};['log','warn','error','info'].forEach(function(k){var o=console[k];console[k]=function(){P(k,arguments);o&&o.apply(console,arguments)}});window.onerror=function(m,s,l){P('error',[m+' (line '+l+')'])}})();<\/script><script>${E.j.replace(/<\/script/gi,'<\\/script')}<\/script></body></html>`;
+  const frame=(html,sb)=>{const f=document.createElement('iframe');f.setAttribute('sandbox',sb);f.srcdoc=html;f.style.cssText='width:100%;height:300px;border:1px solid #8884;border-radius:10px;background:#fff;margin-top:8px';return f};
+  const run=()=>{const v=$('#hv'),log=$('#hl');log.innerHTML='';fr=null;
+    if(mode==='web'){fr=frame(webDoc(),'allow-scripts allow-forms allow-modals'+($('#ht').checked?' allow-same-origin':''));v.replaceChildren(fr)}
+    else if(mode==='md'){fr=frame('<body style="font-family:sans-serif;padding:10px">'+mdHtml(E.md)+'</body>','');v.replaceChildren(fr)}
+    else if(mode==='svg'){fr=frame('<body style="margin:0">'+E.svg+'</body>','');v.replaceChildren(fr)}
+    else if(mode==='csv'){const rows=csvRows(E.csv);fr=frame('<body style="font-family:sans-serif"><table border="1" cellpadding="6" style="border-collapse:collapse">'+rows.map((r,i)=>'<tr>'+r.map(x=>(i?'<td>':'<th>')+esc(x)+(i?'</td>':'</th>')).join('')+'</tr>').join('')+'</table></body>','');v.replaceChildren(fr)}
+    else{const p=document.createElement('pre');p.style.cssText='white-space:pre-wrap;font-size:12px;background:#8882;padding:8px;border-radius:8px';try{p.textContent=JSON.stringify(JSON.parse(E.json),null,2)}catch(e){p.textContent='Not valid JSON: '+e.message;p.style.color='#e63946'}v.replaceChildren(p)}};
+  const mh=e=>{if(fr&&e.source===fr.contentWindow&&e.data&&e.data.hbcon){const l=document.createElement('div');l.style.color=e.data.hbcon==='error'?'#e63946':e.data.hbcon==='warn'?'#f4a261':'';l.textContent='› '+e.data.msg;$('#hl').appendChild(l)}};
+  addEventListener('message',mh);b.addEventListener('hb-kill',()=>removeEventListener('message',mh));
+  const ui=()=>{b.innerHTML=`<div class="m2">Code Studio: HTML, CSS, JavaScript, Markdown, JSON, CSV and SVG. Code runs inside a safe box.</div><select id="hm">${[['web','Web page (HTML + CSS + JavaScript)'],['md','Markdown'],['json','JSON'],['csv','CSV table'],['svg','SVG picture']].map(x=>`<option value="${x[0]}" ${x[0]===mode?'selected':''}>${x[1]}</option>`).join('')}</select>`+
+    (mode==='web'?`<div>${[['h','HTML'],['c','CSS'],['j','JavaScript']].map(x=>`<button class="${tab===x[0]?'b':'g'}" data-t="${x[0]}">${x[1]}</button>`).join('')}<select id="tp" style="width:auto"><option value="">Examples…</option>${Object.keys(TPL).map(k=>`<option>${k}</option>`).join('')}</select></div>`:'')+
+    `<textarea id="hc" rows="9" spellcheck="false" style="font-family:monospace;font-size:12px"></textarea><div><button class="b" id="hr">▶ Run</button><button class="g" id="ho">📂 Open file…</button><button class="g" id="hs">💾 Save</button>${mode==='web'?'<button class="g" id="hb">⏻ Boot as OS</button>':''}</div>${mode==='web'?'<label><input type="checkbox" id="ht"> Trust this code (lets it save data)</label>':''}<input type="file" id="hf" accept=".html,.htm,.css,.js,.md,.json,.csv,.svg,.txt" style="display:none"><div id="hv"></div><div id="hl" class="m2" style="font-family:monospace"></div>`;
+    $('#hc').value=E[key()];$('#hc').oninput=e=>{E[key()]=e.target.value};
+    $('#hm').onchange=e=>{mode=e.target.value;ui()};
+    if($('#tp'))$('#tp').onchange=e=>{const t=TPL[e.target.value];if(t){E.h=t.h;E.c=t.c;E.j=t.j;ui();run()}};
+    $('#hr').onclick=run;$('#ho').onclick=()=>$('#hf').click();
+    $('#hf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const x=ext(f.name),t=await f.text();
+      if(x==='css'){mode='web';tab='c';E.c=t}else if(x==='js'){mode='web';tab='j';E.j=t}else if(x==='md'){mode='md';E.md=t}else if(x==='json'){mode='json';E.json=t}else if(x==='csv'){mode='csv';E.csv=t}else if(x==='svg'){mode='svg';E.svg=t}else{mode='web';tab='h';E.h=t;E.c='';E.j=''}
+      ui();run()};
+    $('#hs').onclick=async()=>{const defs={web:'page.html',md:'note.md',json:'data.json',csv:'table.csv',svg:'drawing.svg'},n=await osPrompt('Save to Files',defs[mode],'File name');if(!n)return;
+      const body=mode==='web'?webDoc().replace(/<script>\(function\(\)\{var P=[\s\S]*?<\/script>/,''):E[mode];await fsAdd(n,new Blob([body],{type:mode==='web'?'text/html':'text/plain'}));toast('Saved to Files')};
+    if($('#hb'))$('#hb').onclick=()=>bootInto(webDoc(),'your code',$('#ht').checked);
+    b.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{tab=x.dataset.t;ui()})};
+  ui();run()}
 
 // ===== app tables: [name, icon, function, tile color, id, category, description, title icon] =====
 const A=[
@@ -379,19 +625,119 @@ const A=[
 ['Gallery','🖼️',gallery,'#34c759'],['Phone','📞',phone,'#30d158'],['Calculator','<b style="font:700 17px/1.15 system-ui;text-align:center;color:#fff">+−<br>×÷</b>',calc,'#ff9f0a','','','','🧮'],
 ['Weather','<span style="font-size:15px;line-height:1.15;text-align:center">☀️🌧️<br>☁️</span>',weather,'#4a90e2','','','','⛅'],['Calendar','📅',calendar,'#fff'],
 ['HyperBolt Movies and TV','<span style="font-size:17px">🎥📺</span>',movies,'#5e2ca5','','','','🎬'],['Clock','⏰',clock,'#1c1c1e'],['HyperAI',AIICON,hyperai,'linear-gradient(135deg,#6a11cb,#00c6ff)'],
-['Chat','💬',chat,'#32ade6'],['Files','📁',files,'#ffb340'],['Notes','📝',notes,'#ffd60a']];
+['Chat','💬',chat,'#32ade6'],['Files','📁',files,'#ffb340'],['Notes','📝',notes,'#ffd60a'],
+['Email','📧',email,'#3b82f6'],['Contacts','👤',contacts,'#ff9500'],['Network','📶',network,'#34c759'],['Sensors','🧭',sensors,'#5856d6'],['QR Scanner','🔳',qr,'#222'],['Unit Converter','⚖️',units,'#ff2d55'],['HTML Opener','🧩',htmlopener,'#ff6a00']];
 const X=[
 ['Paint','🖌️',paint,'#ff6b6b','paint','Tools','Draw with your finger'],['Voice Recorder','🎙️',rec,'#ef476f','rec','Tools','Record your voice'],['Music','🎵',music,'#06d6a0','music','Apps','Play songs from your phone'],
 ['Maps','🗺️',maps,'#4caf50','maps','Apps','Real maps. Find places.'],['To-Do','✅',todo,'#118ab2','todo','Tools','Keep track of tasks'],
 W('wiki','Wikipedia','📚','https://en.m.wikipedia.org','Free encyclopedia',1),W('khan','Khan Academy','🎓','https://www.khanacademy.org','Learn anything'),W('scratch','Scratch','🐱','https://scratch.mit.edu','Make games with blocks'),
-W('nasa','NASA','🚀','https://www.nasa.gov','Space news'),W('code','Code.org','💻','https://code.org','Learn to code'),W('duo','Duolingo','🦉','https://www.duolingo.com','Learn languages')];
-const all=()=>A.concat(X.filter(x=>S.inst.includes(x[4])));
+W('nasa','NASA','🚀','https://www.nasa.gov','Space news'),W('code','Code.org','💻','https://code.org','Learn to code'),W('duo','Duolingo','🦉','https://www.duolingo.com','Learn languages'),
+// ---- 3.7.1: many more websites: [id, name, icon, address, description, category] ----
+...[
+['bing','Bing','🔎','https://www.bing.com','Web search'],['ddg','DuckDuckGo','🦆','https://duckduckgo.com','Private web search'],['gmaps','Google Maps','🗺️','https://maps.google.com','Maps and directions'],
+['ytmusic','YouTube Music','🎵','https://music.youtube.com','Songs and playlists'],['spotify','Spotify','🎧','https://open.spotify.com','Music and podcasts'],['soundcloud','SoundCloud','☁️','https://soundcloud.com','Independent music'],['jiosaavn','JioSaavn','🎶','https://www.jiosaavn.com','Hindi and regional music'],
+['airbnb','Airbnb','🏠','https://www.airbnb.com','Places to stay'],['booking','Booking.com','🏨','https://www.booking.com','Hotels and travel'],['mmt','MakeMyTrip','✈️','https://www.makemytrip.com','Flights and trains'],['irctc','IRCTC','🚆','https://www.irctc.co.in','Indian train tickets'],
+['bbc','BBC News','📰','https://www.bbc.com/news','World news','News'],['reuters','Reuters','🌐','https://www.reuters.com','News agency','News'],['aljazeera','Al Jazeera','📡','https://www.aljazeera.com','World news','News'],['guardian','The Guardian','🗞️','https://www.theguardian.com','News and opinion','News'],
+['npr','NPR','🎙️','https://www.npr.org','Radio and news','News'],['cnn','CNN','📺','https://edition.cnn.com','Breaking news','News'],['nyt','New York Times','📰','https://www.nytimes.com','News (some articles need a subscription)','News'],['toi','Times of India','🇮🇳','https://timesofindia.indiatimes.com','Indian news','News'],
+['hindu','The Hindu','📰','https://www.thehindu.com','Indian news','News'],['ndtv','NDTV','📺','https://www.ndtv.com','Indian news','News'],['espn','ESPN','🏀','https://www.espn.com','Sports news and scores','News'],['cricbuzz','Cricbuzz','🏏','https://www.cricbuzz.com','Cricket scores','News'],
+['facebook','Facebook','👍','https://www.facebook.com','Social network','Social'],['instagram','Instagram','📸','https://www.instagram.com','Photos and reels','Social'],['x','X (Twitter)','🐦','https://x.com','Short posts','Social'],['linkedin','LinkedIn','💼','https://www.linkedin.com','Jobs and networking','Social'],
+['pinterest','Pinterest','📌','https://www.pinterest.com','Ideas and pictures','Social'],['reddit','Reddit','👽','https://www.reddit.com','Communities','Social'],['whatsapp','WhatsApp Web','💬','https://web.whatsapp.com','Chat on your computer','Social'],['telegram','Telegram Web','✈️','https://web.telegram.org','Chat','Social'],
+['discord','Discord','🎮','https://discord.com/app','Chat for communities','Social'],['tiktok','TikTok','🎬','https://www.tiktok.com','Short videos','Social'],['threads','Threads','🧵','https://www.threads.net','Short posts','Social'],['quora','Quora','❓','https://www.quora.com','Questions and answers','Social'],
+['amazon','Amazon','🛒','https://www.amazon.com','Shopping','Shop'],['flipkart','Flipkart','🛍️','https://www.flipkart.com','Shopping in India','Shop'],['ebay','eBay','🏷️','https://www.ebay.com','Buy and sell','Shop'],['myntra','Myntra','👗','https://www.myntra.com','Fashion','Shop'],
+['zomato','Zomato','🍽️','https://www.zomato.com','Food and restaurants','Shop'],['swiggy','Swiggy','🛵','https://www.swiggy.com','Food delivery','Shop'],['uber','Uber','🚕','https://www.uber.com','Rides','Shop'],
+['gsheets','Google Sheets','📊','https://sheets.google.com','Spreadsheets','Work'],['gslides','Google Slides','📽️','https://slides.google.com','Presentations','Work'],['meet','Google Meet','📹','https://meet.google.com','Video meetings','Work'],['zoom','Zoom','🎥','https://zoom.us','Video meetings','Work'],
+['teams','Microsoft Teams','👥','https://teams.microsoft.com','Chat and meetings','Work'],['office','Microsoft 365','🗂️','https://www.office.com','Word, Excel, PowerPoint','Work'],['notion','Notion','📓','https://www.notion.so','Notes and plans','Work'],['dropbox','Dropbox','📦','https://www.dropbox.com','Cloud files','Work'],
+['trello','Trello','🗒️','https://trello.com','Boards and tasks','Work'],['slack','Slack','💬','https://slack.com','Team chat','Work'],['figma','Figma','🎨','https://www.figma.com','Design','Work'],['outlook','Outlook','📧','https://outlook.live.com','Email','Work'],
+['github','GitHub','🐙','https://github.com','Code hosting','Tech'],['stackoverflow','Stack Overflow','🧠','https://stackoverflow.com','Programming answers','Tech'],['hn','Hacker News','🟧','https://news.ycombinator.com','Tech news','Tech'],['mdn','MDN Web Docs','📘','https://developer.mozilla.org','Web development guides','Tech'],
+['w3schools','W3Schools','🌐','https://www.w3schools.com','HTML, CSS, JavaScript lessons','Tech'],['codepen','CodePen','✏️','https://codepen.io','Try web code online','Tech'],['replit','Replit','⌨️','https://replit.com','Code in your browser','Tech'],['chatgpt','ChatGPT','🤖','https://chatgpt.com','AI assistant','Tech'],
+['claude','Claude','✨','https://claude.ai','AI assistant','Tech'],['gemini','Gemini','♊','https://gemini.google.com','AI assistant','Tech'],['coursera','Coursera','🎓','https://www.coursera.org','Online courses','Learn'],['edx','edX','🏫','https://www.edx.org','University courses','Learn'],
+['udemy','Udemy','📚','https://www.udemy.com','Video courses','Learn'],['ted','TED','💡','https://www.ted.com','Talks and ideas','Learn'],['britannica','Britannica','📖','https://www.britannica.com','Encyclopedia','Learn'],['mw','Merriam-Webster','🔤','https://www.merriam-webster.com','Dictionary','Learn'],
+['wolfram','Wolfram Alpha','🧮','https://www.wolframalpha.com','Math and facts','Learn'],['desmos','Desmos','📈','https://www.desmos.com','Graphing calculator','Learn'],['geogebra','GeoGebra','📐','https://www.geogebra.org','Math tools','Learn']
+].map(x=>W(x[0],x[1],x[2],x[3],x[4],0,x[5]))];
+// ---- streaming services: official sites. Availability depends on the country. ----
+const RG={ww:'Worldwide',in:'India',us:'USA',uk:'UK',ca:'Canada',au:'Australia',eu:'Europe',la:'Latin America'};
+const STREAM=[ // id, name, monogram, color, site, regions, description, note
+['netflix','Netflix','N','#e50914','https://www.netflix.com',['ww'],'Movies and series'],
+['prime','Prime Video','prime','#00a8e1','https://www.primevideo.com',['ww'],'Movies, series, Amazon Originals'],
+['disney','Disney+','D+','#113ccf','https://www.disneyplus.com',['us','uk','ca','au','eu','la'],'Disney, Pixar, Marvel, Star Wars','Not in India: use JioHotstar there'],
+['appletv','Apple TV','tv','#111','https://tv.apple.com',['ww'],'Apple Originals (was Apple TV+)'],
+['hbomax','HBO Max','HBO','#5b2bd9','https://www.hbomax.com',['ww'],'HBO series and Warner Bros. movies','Availability varies. In India it is inside JioHotstar'],
+['hotstar','JioHotstar / Hotstar','JH','#1f3a93','https://www.jiohotstar.com',['in','ca','uk'],'Movies, series, live sports','JioHotstar in India. Hotstar in Canada, UK, Singapore'],
+['paramount','Paramount+','P+','#0064ff','https://www.paramountplus.com',['us','uk','ca','au','la'],'Movies, series, live TV'],
+['peacock','Peacock','Pk','#222','https://www.peacocktv.com',['us'],'NBCUniversal shows and movies'],
+['hulu','Hulu','hulu','#1ce783','https://www.hulu.com',['us'],'TV shows and movies'],
+['crunchy','Crunchyroll','CR','#f47521','https://www.crunchyroll.com',['ww'],'Anime'],
+['mubi','MUBI','M','#222','https://mubi.com',['ww'],'Hand-picked art-house films'],
+['viki','Rakuten Viki','Vk','#00a0ff','https://www.viki.com',['ww'],'Asian dramas and movies'],
+['plex','Plex','px','#e5a00d','https://watch.plex.tv',['ww'],'Free movies and live TV (with ads)'],
+['twitch','Twitch','Tw','#9146ff','https://www.twitch.tv',['ww'],'Live streams and gaming'],
+['tubi','Tubi','tubi','#fa382f','https://tubitv.com',['us','ca','au','uk','la'],'Free movies and shows (with ads)'],
+['pluto','Pluto TV','PTV','#2c2c2c','https://pluto.tv',['us','eu','uk','la'],'Free live TV and movies (with ads)'],
+['vix','ViX','ViX','#ff5a00','https://vix.com',['us','la'],'Free Spanish-language movies and shows'],
+['zee5','ZEE5','Z5','#8230c6','https://www.zee5.com',['in','us','uk','ca','au'],'Indian movies, shows and live TV','Also in many other countries'],
+['sonyliv','SonyLIV','SL','#0a0a23','https://www.sonyliv.com',['in'],'Indian shows, movies, live sports'],
+['mx','MX Player','MX','#1b5df0','https://www.mxplayer.in',['in'],'Free movies and shows'],
+['sunnxt','Sun NXT','SN','#e8590c','https://www.sunnxt.com',['in'],'South Indian movies and shows'],
+['aha','aha','aha','#ff6d00','https://www.aha.video',['in'],'Telugu and Tamil movies and shows'],
+['hoichoi','hoichoi','hc','#e91e63','https://www.hoichoi.tv',['in'],'Bengali movies and series'],
+['iplayer','BBC iPlayer','BBC','#e61e6e','https://www.bbc.co.uk/iplayer',['uk'],'BBC shows and live channels'],
+['itvx','ITVX','ITVX','#1a1a1a','https://www.itv.com',['uk'],'ITV shows and live channels'],
+['ch4','Channel 4','4','#1c1c1c','https://www.channel4.com',['uk'],'Channel 4 shows and films'],
+['crave','Crave','CRV','#0066ff','https://www.crave.ca',['ca'],'Canadian and HBO shows'],
+['cbcgem','CBC Gem','Gem','#e4002b','https://gem.cbc.ca',['ca'],'CBC shows, news and films'],
+['stan','Stan','stan','#0072ff','https://www.stan.com.au',['au'],'Movies and series'],
+['sbs','SBS On Demand','SBS','#1a1a1a','https://www.sbs.com.au/ondemand',['au'],'Free world movies and shows'],
+['iview','ABC iview','ABC','#00a860','https://iview.abc.net.au',['au'],'Free ABC shows and live TV'],
+['arte','ARTE','ARTE','#ff4b00','https://www.arte.tv',['eu'],'European films, series, culture'],
+['viaplay','Viaplay','VP','#4c0aa8','https://viaplay.com',['eu'],'Series, films and sport in Europe']];
+const stFn=t=>b=>{const $=Q(b);if(offline(b))return;
+  b.innerHTML=`<div style="text-align:center;margin:16px 0"><div style="min-width:72px;height:72px;margin:0 auto;border-radius:18px;background:${t[3]};display:inline-flex;padding:0 12px;align-items:center;justify-content:center;color:#fff;font:700 30px system-ui">${t[2]}</div><h2 style="margin-top:8px">${esc(t[1])}</h2><div class="m2">${t[5].map(r=>RG[r]).join(' · ')}${t[7]?'<br>'+esc(t[7]):''}</div><button class="b" id="wo">Open ${esc(t[1])} ↗</button></div><div class="m2" style="text-align:center">Opens the official site in a new tab. You need your own account.</div>`;
+  $('#wo').onclick=()=>window.open(t[4],'_blank');window.open(t[4],'_blank')};
+X.push(...STREAM.map(t=>[t[1],`<b style="color:#fff;font:700 18px system-ui">${t[2]}</b>`,stFn(t),t[3],t[0],'Streaming',t[6]]));
+let SAFE=0;   // safe mode: set by the bootloader
+const all=()=>A.concat(SAFE?[]:X.filter(x=>S.inst.includes(x[4]))).filter(allowedApp);
 function grid(){$('#grid').innerHTML=all().map((a,i)=>`<div class="ap" data-i="${i}"><i style="background:${a[3]||''}">${a[1]}</i>${esc(a[0])}</div>`).join('')}
 grid();
-function openApp(a){$('#at').innerHTML=(a[7]||a[1])+' '+esc(a[0]);$('#app').classList.add('on');$('#ab').onclick=null;$('#ab').scrollTop=0;a[2]($('#ab'))}
+// ---- running apps: going Home keeps an app running. Close it for good from the Running apps list ----
+const RUN=[];let FG=null,swiped=0;
+const tkey=a=>a[0]+'|'+(a[4]||'');
+const hook=(t,n)=>{try{t.body.dispatchEvent(new CustomEvent(n))}catch(e){}};   // tells an app it went to the background / came back / was closed
+function syncNav(){const show=!on('boot')&&!on('setup')&&!on('lock')&&!on('auth')&&!on('bl');$('#rcb').style.display=show?'block':'none';$('#rcn').textContent=RUN.length?' '+RUN.length:''}
+function toHome(){if(FG){FG.win.classList.remove('on');hook(FG,'hb-bg');FG=null}syncNav()}
+function openApp(a){
+  if(!allowedApp(a)){toast('This app is not available on this account');return}
+  {const bl=limitBlocked();if(bl){toast('⏳ '+bl);return}}
+  closeRecents(true);const k=tkey(a);let t=RUN.find(x=>x.k===k);
+  if(FG&&FG!==t){FG.win.classList.remove('on');hook(FG,'hb-bg')}
+  if(!t){const w=document.createElement('div');w.className='s win';
+    w.innerHTML='<header><b></b><button class="g" title="Home">⌂</button></header><div class="wb"></div>';
+    w.querySelector('b').innerHTML=(a[7]||a[1])+' '+esc(a[0]);w.querySelector('button').onclick=toHome;$('#apps').appendChild(w);
+    t={k,a,win:w,body:w.querySelector('.wb')};RUN.push(t);FG=t;w.classList.add('on');
+    try{a[2](t.body)}catch(e){toast('Could not open '+a[0]);killTask(t);return}}
+  else{RUN.splice(RUN.indexOf(t),1);RUN.push(t);FG=t;t.win.classList.add('on');hook(t,'hb-fg')}
+  syncNav()}
+function killTask(t){hook(t,'hb-kill');t.win.remove();const i=RUN.indexOf(t);if(i>=0)RUN.splice(i,1);if(FG===t)FG=null;syncNav();if(on('rcs'))renderRecents()}
+const prev=t=>{const ta=t.body.querySelector('textarea'),v=ta&&ta.value.trim();if(v)return v.replace(/\s+/g,' ').slice(0,70);
+  const w=document.createTreeWalker(t.body,NodeFilter.SHOW_TEXT),x=[];while(w.nextNode()){const z=w.currentNode.nodeValue.trim();if(z)x.push(z)}return x.join(' ').slice(0,70)||'Running'};
+function renderRecents(){const L=[...RUN].reverse();
+  $('#rcl').innerHTML=L.length?L.map(t=>`<div class="rcard" data-k="${esc(t.k)}"><i style="background:${t.a[3]||''}">${t.a[1]}</i><div class="rt"><b>${esc(t.a[0])}</b><small>${esc(prev(t))}</small></div><button class="g" data-x="${esc(t.k)}" title="Close completely">✕</button></div>`).join(''):'<p class="m2" style="text-align:center;margin-top:60px;line-height:1.7">No apps are running.<br>Open an app, then go Home.<br>It keeps running here until you close it.</p>';
+  $('#rca').style.display=L.length?'inline-block':'none'}
+function openRecents(){toHome();$('#rcs').classList.add('on');renderRecents();syncNav()}
+function closeRecents(silent){$('#rcs').classList.remove('on');if(!silent)syncNav()}
+$('#rcb').onclick=()=>on('rcs')?closeRecents():openRecents();
+$('#rca').onclick=()=>{[...RUN].forEach(killTask);renderRecents()};
+$('#rcl').onclick=e=>{if(swiped){swiped=0;return}const x=e.target.dataset.x,c=e.target.closest('.rcard');
+  if(x){const t=RUN.find(r=>r.k===x);if(t)killTask(t)}else if(c){const t=RUN.find(r=>r.k===c.dataset.k);if(t)openApp(t.a)}};
+let sx=null,sCard=null;
+$('#rcl').addEventListener('pointerdown',e=>{sx=e.clientX;sCard=e.target.closest('.rcard')});
+$('#rcl').addEventListener('pointerup',e=>{if(sx!==null&&sCard&&Math.abs(e.clientX-sx)>80){const t=RUN.find(r=>r.k===sCard.dataset.k);if(t){swiped=1;killTask(t)}}sx=null;sCard=null});
+let lp=0,lpt=null;                                   // tap the bar = Home, hold the bar = Running apps
+$('#bar').addEventListener('pointerdown',()=>{lp=0;lpt=setTimeout(()=>{lp=1;openRecents()},500)});
+['pointerup','pointerleave','pointercancel'].forEach(n=>$('#bar').addEventListener(n,()=>clearTimeout(lpt)));
+$('#bar').onclick=()=>{if(lp){lp=0;return}if(on('rcs'))closeRecents();else toHome()};
 $('#grid').onclick=e=>{const d=e.target.closest('.ap');if(d)openApp(all()[+d.dataset.i])};
 $('#cam').onclick=()=>openApp(A.find(a=>a[0]==='Camera'));
-$('#ax').onclick=closeApp;$('#bar').onclick=closeApp;
+
 
 // ---- screenshot: draws this screen into a picture and saves it to Gallery ----
 function toast(x){const e=$('#toast');e.textContent=x;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2500)}
@@ -399,6 +745,8 @@ async function domShot(){
   const o=$('#os'),w=o.offsetWidth,h=o.offsetHeight,sc=Math.min(2,window.devicePixelRatio||1);
   const cl=o.cloneNode(true),A1=[o,...o.querySelectorAll('*')],A2=[cl,...cl.querySelectorAll('*')],swap=[];
   A1.forEach((e,i)=>{const cs=getComputedStyle(e);let t='';for(const p of cs)t+=p+':'+cs.getPropertyValue(p)+';';A2[i].setAttribute('style',t);
+    if(/auto|scroll/.test(cs.overflowY+cs.overflowX)){const d=A2[i];d.style.overflow='hidden';
+      if(e.scrollTop||e.scrollLeft){const w=document.createElement('div');w.style.cssText='transform:translate('+(-e.scrollLeft)+'px,'+(-e.scrollTop)+'px)';while(d.firstChild)w.appendChild(d.firstChild);d.appendChild(w)}}
     if(e.tagName==='INPUT')A2[i].setAttribute('value',e.value);if(e.tagName==='TEXTAREA')A2[i].textContent=e.value;
     if(e.tagName==='CANVAS'||e.tagName==='VIDEO'){const c=document.createElement('canvas');c.width=e.videoWidth||e.width||1;c.height=e.videoHeight||e.height||1;try{c.getContext('2d').drawImage(e,0,0)}catch(x){}const im=document.createElement('img');im.src=c.toDataURL();im.setAttribute('style',t);swap.push([A2[i],im])}});
   swap.forEach(x=>x[0].replaceWith(x[1]));['#toast','#shut'].forEach(q=>{const n=cl.querySelector(q);if(n)n.remove()});
@@ -409,29 +757,231 @@ async function screenShot(){const st=await navigator.mediaDevices.getDisplayMedi
   const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);st.getTracks().forEach(t=>t.stop());return c.toDataURL('image/jpeg',.92)}
 async function shot(){$('#qs').classList.remove('open');await new Promise(r=>setTimeout(r,300));let u='';
   try{u=await domShot()}catch(e){try{u=await screenShot()}catch(e2){toast('Screenshots are not supported in this browser.');return}}
-  const P=await getP();P.push(u);await DB.set('photos',P);const f=$('#shut');f.style.transition='none';f.style.opacity=.8;requestAnimationFrame(()=>{f.style.transition='opacity .35s';f.style.opacity=0});toast('📸 Screenshot saved to Gallery')}
+  const P=await getP();P.push(u);await DB.set('photos',P);const f=$('#shut');f.style.transition='none';f.style.opacity=.8;requestAnimationFrame(()=>{f.style.transition='opacity .35s';f.style.opacity=0});notify('📸 Screenshot saved','Saved to Gallery','Gallery')}
 
 // ---- quick settings and swipes ----
-function tiles(){const T=[['👁 Eye care','eye',S.eye],['🌙 Dark','dark',S.dark],['🔦 Torch','tor',torchOn()],['🔒 Lock','lock',0],['📸 Screenshot','shot',0]];
+function tiles(){const T=[['👁 Eye care','eye',S.eye],['🌙 Dark','dark',S.dark],['🔦 Torch','tor',torchOn()],['🔒 Lock','lock',0],['📸 Screenshot','shot',0],['🔕 Do not disturb','dnd',S.dnd]];
   $('#tiles').innerHTML=T.map(x=>`<div class="tile ${x[2]?'on':''}" data-k="${x[1]}">${x[0]}</div>`).join('');
-  $('#net').textContent=navigator.onLine?'📶 Online':'📵 Offline'}
+  $('#net').textContent=navigator.onLine?'📶 Online':'📵 Offline';nfShade();renderQU()}
 $('#tiles').onclick=e=>{const k=e.target.dataset.k;if(!k)return;
   if(k==='eye')S.eye=S.eye?0:1;else if(k==='dark')S.dark=S.dark?0:1;
-  else if(k==='shot'){shot();return}else if(k==='tor'){torch(!torchOn());$('#qs').classList.remove('open')}else if(k==='lock'){$('#qs').classList.remove('open');go('lock')}
+  else if(k==='dnd')S.dnd=S.dnd?0:1;else if(k==='shot'){shot();return}else if(k==='tor'){torch(!torchOn());$('#qs').classList.remove('open')}else if(k==='lock'){$('#qs').classList.remove('open');go('lock')}
   save();look();tiles()};
 $('#bri').oninput=e=>$('#os').style.filter=`brightness(${e.target.value}%)`;
 let sy=null;const os=$('#os');
 os.addEventListener('pointerdown',e=>{sy=e.clientY-os.getBoundingClientRect().top});
 os.addEventListener('pointerup',e=>{if(sy===null)return;const dy=e.clientY-os.getBoundingClientRect().top-sy,q=$('#qs');
   if(q.classList.contains('open')){if(dy<-40)q.classList.remove('open')}
-  else if(on('boot')||on('setup')||on('auth')){}
+  else if(on('boot')||on('setup')||on('auth')||on('bl')){}
   else if(dy>60&&sy<130){tiles();q.classList.add('open')}
-  else if(dy<-70&&on('lock')&&!on('app'))unlock();
+  else if(dy<-70&&on('lock')&&!FG)unlock();
   sy=null});
 
+// ===== 3.6: notifications =====
+let nbT;
+const ago=ts=>{const m=Math.round((Date.now()-ts)/60000);return m<1?'now':m<60?m+' min':Math.round(m/60)+' h'};
+const nfItem=n=>`<div class="nf" data-id="${n.id}"><b>${esc(n.t)}</b> <small>${ago(n.ts)}</small><div>${esc(n.b)}</div></div>`;
+function badge(){const n=S.nf.length,e=$('#nbd');e.textContent=n?'🔔 '+n:'';e.style.display=n&&!on('boot')&&!on('setup')&&!on('bl')?'block':'none';$('#ln').innerHTML=S.nf.slice(0,3).map(S.hideNf?n=>`<div class="nf" data-id="${n.id}"><b>🔔 Notification</b> <small>${ago(n.ts)}</small><div>Content hidden</div></div>`:nfItem).join('')}
+function nfShade(){$('#nl').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b>Notifications</b>${S.nf.length?'<button class="g" id="nfc" style="padding:5px 10px;font-size:12px">Clear all</button>':''}</div>`+(S.nf.length?S.nf.map(nfItem).join(''):'<div class="m2">No notifications</div>')}
+function banner(n){const e=$('#nb');e.innerHTML=`<b>${esc(n.t)}</b><div>${esc(n.b)}</div>`;e.dataset.id=n.id;e.classList.add('show');clearTimeout(nbT);nbT=setTimeout(()=>e.classList.remove('show'),4500)}
+function notify(t,b,app){const n={id:S.nid=(S.nid||0)+1,t,b,app:app||'',ts:Date.now()};S.nf.unshift(n);if(S.nf.length>40)S.nf.length=40;save();badge();
+  if(S.dnd||on('boot')||on('setup')||on('bl'))return;banner(n);navigator.vibrate&&navigator.vibrate(60);
+  try{if(window.Notification&&Notification.permission==='granted'&&document.hidden)new Notification(t,{body:b})}catch(e){}}
+function openNotif(id){const i=S.nf.findIndex(x=>String(x.id)===String(id));if(i<0)return;const n=S.nf.splice(i,1)[0];save();badge();$('#qs').classList.remove('open');$('#nb').classList.remove('show');
+  const a=all().find(x=>x[0]===n.app),go2=()=>{go('home');if(a)openApp(a)};if(on('lock')){const bl=limitBlocked();if(bl){overrideAsk(bl);return}if(S.lock)ask(go2);else go2()}else go2()}
+$('#nl').onclick=e=>{if(e.target.id==='nfc'){S.nf=[];save();badge();nfShade();return}const c=e.target.closest('.nf');if(c)openNotif(c.dataset.id)};
+$('#ln').onclick=e=>{const c=e.target.closest('.nf');if(c)openNotif(c.dataset.id)};
+$('#nb').onclick=()=>openNotif($('#nb').dataset.id);
+function calCheck(){const d=new Date(),k=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());S.evn=S.evn||{};if(S.ev&&S.ev[k]&&!S.evn[k]){S.evn[k]=1;save();notify('📅 Today',S.ev[k],'Calendar')}}
+function nfUI(el){const d=()=>{el.innerHTML=`<h3>🔔 Notifications</h3><label><input type="checkbox" id="dn" ${S.dnd?'checked':''}> 🔕 Do not disturb (no pop-ups)</label><label><input type="checkbox" id="hn" ${S.hideNf?'checked':''}> 🙈 Hide notification details on the lock screen</label><div class="m2">${S.nf.length} in the notification list</div><button class="g" id="nt1">Send a test notification</button><button class="g" id="nc1">Clear all</button>`;
+  el.querySelector('#dn').onchange=e=>{S.dnd=e.target.checked?1:0;save()};el.querySelector('#hn').onchange=e=>{S.hideNf=e.target.checked?1:0;save();badge()};el.querySelector('#nt1').onclick=()=>{notify('🔔 Test notification','This is how notifications look.','Settings');d()};el.querySelector('#nc1').onclick=()=>{S.nf=[];save();badge();d()}};d()}
+
+// ===== 3.6: virtual file system (folders and files kept on your phone) =====
+const ext=n=>(n.split('.').pop()||'').toLowerCase();
+const uid=()=>Math.random().toString(36).slice(2,10);
+async function fsLoad(){let T=await DB.get('fs');if(T)return T;
+  T={root:{id:'root',n:'Phone',p:null,d:1,m:Date.now()}};const ids={};
+  for(const n of['Documents','Downloads','Pictures','Music','Videos','Apps']){const id=uid();ids[n]=id;T[id]={id,n,p:'root',d:1,m:Date.now()}}
+  const old=await DB.get('files');
+  if(old&&old.length){for(const f of old){try{const bl=await(await fetch(f.d)).blob(),id=uid();await DB.set('b:'+id,bl);T[id]={id,n:f.n,p:ids.Documents,d:0,t:bl.type,s:bl.size,m:Date.now()}}catch(e){}}await DB.del('files')}
+  await DB.set('fs',T);return T}
+const pathOf=(T,id)=>{const a=[];for(let n=T[id];n;n=T[n.p])a.unshift(n.n);return a.join(' / ')};
+async function addTo(T,pid,name,blob){let nm=name,k=1;while(Object.values(T).some(n=>n.p===pid&&n.n===nm))nm=name.replace(/(\.[^.]*)?$/,' ('+(k++)+')$1');const id=uid();await DB.set('b:'+id,blob);T[id]={id,n:nm,p:pid,d:0,t:blob.type,s:blob.size,m:Date.now()};return id}
+async function fsAdd(name,blob,folder){const T=await fsLoad(),f=Object.values(T).find(n=>n.d&&n.p==='root'&&n.n===(folder||'Documents'));const id=await addTo(T,f.id,name,blob);await DB.set('fs',T);return id}
+
+// ===== 3.6: startup and bootloader =====
+let bootStop=0,bt=[],booted=0;
+function finishBoot(){bootStop=0;$('#bl').classList.remove('on');$('#boot').classList.remove('on');if(booted)return;booted=1;S.done&&location.hash!=='#setup'?go('lock'):setup();badge();renderLU();renderQU();startUsers();calCheck();setInterval(calCheck,60000);
+  addEventListener('online',()=>notify('📶 Back online','You are connected to the internet again.','Network'));addEventListener('offline',()=>notify('📵 Offline','You lost your internet connection.','Network'))}
+async function bootSeq(){const st=$('#bst'),pb=$('#bpb'),steps=[['Starting HyperBolt…',10,0],['Loading settings',30,0],['Opening storage',55,()=>DB.get('photos')],['Checking connection',75,0],['Preparing '+all().length+' apps',92,0],['Ready',100,0]];
+  for(const[x,p,f]of steps){if(bootStop)return;st.textContent=x;pb.style.width=p+'%';if(f)await f();await new Promise(r=>setTimeout(r,140))}
+  if(!bootStop)finishBoot()}
+function openBL(){bootStop=1;$('#bl').classList.add('on');blMain()}
+async function blMain(){const el=$('#bl');
+  el.innerHTML=`<div class="blh">⚡ HyperBolt Bootloader 1.0</div><div class="blm" id="bli">…</div><button class="bb" data-a="boot">▶ Boot HyperBolt OS 3.7.1</button><button class="bb" data-a="open">📂 Open a file… (HTML or C++)</button><button class="bb" data-a="files">💾 Boot from Files</button><button class="bb" data-a="safe">🛡 Safe mode (no Store apps)</button><button class="bb" data-a="reset">♻ Recovery: erase everything</button><button class="bb" data-a="reboot">⟲ Reboot</button><div class="blm">Tip: inside another OS, tap its top-left corner 5 times to come back here.</div>`;
+  let q='n/a';try{const e=await navigator.storage.estimate();q=(e.usage/1048576).toFixed(1)+' MB used of '+Math.round(e.quota/1048576)+' MB'}catch(x){}
+  el.querySelector('#bli').textContent='CPU cores '+(navigator.hardwareConcurrency||'?')+' · RAM '+(navigator.deviceMemory?navigator.deviceMemory+' GB':'?')+' · Storage '+q;
+  el.onclick=e=>{const a=e.target.dataset.a;if(!a)return;
+    if(a==='boot')finishBoot();else if(a==='safe'){SAFE=1;grid();finishBoot()}else if(a==='reboot')location.reload();
+    else if(a==='reset'){const go2=async()=>{if(await osConfirm('Are you sure you want to erase everything?','This will delete all data in the phone.','ERASE',true))wipeAll()};if(multi())askSecret(readS(ownerUser()),'Owner lock needed for recovery',go2);else go2()}
+    else if(a==='open')blOpenFile();else if(a==='files')blFiles()}}
+function blOpenFile(){const el=$('#bl');el.innerHTML='<div class="blh">📂 File opener</div><div class="blm">Choose an HTML file (boot it as an OS) or a C++ file (view it). Files come from this device.</div><input type="file" id="blf" accept=".html,.htm,.cpp,.cc,.cxx,.c,.h,.hpp,.txt,.js,.css,.json,.md"><button class="bb" data-a="back">← Back</button>';
+  el.querySelector('#blf').onchange=e=>{if(e.target.files[0])blFile(e.target.files[0])};el.onclick=e=>{if(e.target.dataset.a==='back')blMain()}}
+async function blFile(f){const el=$('#bl'),x=ext(f.name),txt=await f.text(),isH=/^html?$/.test(x),isC=/^(cpp|cc|cxx|c|h|hpp)$/.test(x);
+  el.innerHTML=`<div class="blh">${esc(f.name)}</div><div class="blm">${(f.size/1024).toFixed(1)} KB · ${isH?'HTML: can boot as an OS':isC?'C++ source':'text file'}</div>`+
+   (isH?`<label class="blm"><input type="checkbox" id="blt"> Trust this file (lets it save data)</label><button class="bb" data-a="bootf">⏻ Boot this file as the OS</button><button class="bb" data-a="prev">▶ Preview here</button>`:'')+
+   (isC?`<div class="blm">C++ cannot be built or run inside a browser. View it here, or use the C++ edition's bootloader (hyperbolt_os_3_6.cpp), which builds and runs it with g++.</div>`:'')+
+   `<button class="bb" data-a="view">👁 View source</button><button class="bb" data-a="save">💾 Save to Files</button><button class="bb" data-a="back">← Back</button><div id="blp"></div><pre id="blv" class="blpre" style="display:none"></pre>`;
+  el.onclick=async e=>{const a=e.target.dataset.a;if(!a)return;const tr=el.querySelector('#blt')&&el.querySelector('#blt').checked;
+    if(a==='bootf')bootInto(txt,f.name,tr);
+    else if(a==='prev'){const fr=document.createElement('iframe');fr.setAttribute('sandbox','allow-scripts allow-forms allow-modals'+(tr?' allow-same-origin':''));fr.srcdoc=txt;fr.style.cssText='width:100%;height:300px;border:1px solid #1d6b3a;background:#fff;margin-top:8px';el.querySelector('#blp').replaceChildren(fr)}
+    else if(a==='view'){const v=el.querySelector('#blv');v.style.display='block';v.textContent=txt.slice(0,20000)}
+    else if(a==='save'){await fsAdd(f.name,f);toast('Saved to Files')}else if(a==='back')blMain()}}
+async function blFiles(){const el=$('#bl'),T=await fsLoad(),L=Object.values(T).filter(n=>!n.d&&/^html?$/.test(ext(n.n)));
+  el.innerHTML='<div class="blh">💾 Boot from Files</div><div class="blm">HTML files stored in your Files app:</div>'+(L.length?L.map(n=>`<button class="bb" data-i="${n.id}">⏻ ${esc(pathOf(T,n.id))}</button>`).join(''):'<div class="blm">No HTML files yet. Add some in Files, or use “Open a file”.</div>')+'<button class="bb" data-a="back">← Back</button>';
+  el.onclick=async e=>{if(e.target.dataset.a==='back'){blMain();return}const id=e.target.dataset.i;if(id){const bl=await DB.get('b:'+id);bootInto(await bl.text(),T[id].n,false)}}}
+function bootInto(html,name,trusted){$('#bl').classList.remove('on');const a=document.createElement('div');a.id='alt';a.innerHTML='<iframe></iframe><div id="altc" title="Tap 5 times for the bootloader"></div>';
+  const f=a.querySelector('iframe');f.setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-popups'+(trusted?' allow-same-origin':''));f.srcdoc=html;$('#os').appendChild(a);$('#os').style.touchAction='auto';
+  let tp=[];a.querySelector('#altc').onclick=()=>{const n=Date.now();tp=tp.filter(x=>n-x<2500);tp.push(n);if(tp.length>=5){a.remove();$('#os').style.touchAction='';openBL()}};toast('Booted '+name+' · tap the top-left corner 5× for the bootloader')}
+
+// ===== 3.7.1: the OS's own pop-up boxes (no browser pop-ups) =====
+function osDialog(o){return new Promise(res=>{const d=$('#dlg');d.classList.add('on');
+  d.innerHTML=`<div class="dcard"><div class="dt">${esc(o.title||'')}</div>${o.msg?`<div class="dm">${esc(o.msg)}</div>`:''}${o.input?`<input id="dv" value="${esc(o.value||'')}" placeholder="${esc(o.ph||'')}">`:''}<div class="db">${o.noCancel?'':`<button class="dc" id="dcn">${esc(o.cancel||'Cancel')}</button>`}<button class="${o.danger?'dr':'dk'}" id="dok">${esc(o.ok||'OK')}</button></div></div>`;
+  const close=v=>{d.classList.remove('on');d.innerHTML='';document.removeEventListener('keydown',kd,true);res(v)};
+  const ok=()=>close(o.input?d.querySelector('#dv').value:true);
+  const kd=e=>{if(e.key==='Escape'){e.preventDefault();close(o.input?null:false)}else if(e.key==='Enter'){e.preventDefault();ok()}};
+  d.querySelector('#dok').onclick=ok;const c=d.querySelector('#dcn');if(c)c.onclick=()=>close(o.input?null:false);
+  document.addEventListener('keydown',kd,true);const iv=d.querySelector('#dv');if(iv){iv.focus();iv.select()}else d.querySelector('#dok').focus()})}
+const osConfirm=(title,msg,ok,danger)=>osDialog({title,msg,ok:ok||'OK',danger:!!danger});
+const osAlert=(title,msg)=>osDialog({title,msg,ok:'OK',noCancel:true});
+const osPrompt=(title,value,ph)=>osDialog({title,input:true,value,ph,ok:'OK'});
+
+// ===== 3.7: multiple users =====
+const ROLES={owner:'Owner',admin:'Admin',standard:'Standard',child:'Child',guest:'Guest'};
+const EMOJI=['👑','😀','🦊','🐼','🐯','🦄','🚀','🎮','⚽','🌈'],COLORS=['#e63946','#f4a261','#2a9d8f','#4cc9f0','#7b61ff','#ff6b9d','#06d6a0','#ffb703'];
+const regSave=()=>{try{localStorage.setItem(REGK,JSON.stringify(REG))}catch(e){}};
+const ownerUser=()=>REG.users.find(u=>u.role==='owner')||REG.users[0];
+function readS(u){if(u.id===CUR.id)return S;try{return Object.assign(DD(),JSON.parse(localStorage.getItem(keyOf(u))||'{}'))}catch(e){return DD()}}
+function patchUserS(u,fn){const k=keyOf(u);let o={};try{o=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}fn(o);try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}if(u.id===CUR.id){fn(S);save()}}
+function loadS(){try{S=Object.assign(DD(),JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){S=DD()}if(!S.name)S.name=CUR.name||''}
+function syncMe(){if(multi()&&S.name){CUR.name=S.name;regSave()}}
+function wipeAll(){try{Object.keys(localStorage).filter(k=>k.indexOf('hbos3')===0).forEach(k=>localStorage.removeItem(k));indexedDB.deleteDatabase('hbos')}catch(e){}location.reload()}
+// database helpers for other users' data
+DB.allKeys=async()=>{try{const d=await DB.o();return await new Promise(r=>{const q=d.transaction('f').objectStore('f').getAllKeys();q.onsuccess=()=>r(q.result);q.onerror=()=>r([])})}catch(e){return[]}};
+DB.wipeUser=async id=>{const p=id+':',ks=(await DB.allKeys()).filter(k=>typeof k==='string'&&k.indexOf(p)===0),d=await DB.o();ks.forEach(k=>d.transaction('f','readwrite').objectStore('f').delete(k))};
+async function userStats(u){const p=u.id==='owner'?'':u.id+':',d=await DB.o(),get=k=>new Promise(r=>{const q=d.transaction('f').objectStore('f').get(p+k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()});
+  const ph=(await get('photos'))||[],T=await get('fs');let n=0,sz=0;if(T)for(const x of Object.values(T))if(!x.d){n++;sz+=x.s||0}return `Storage: ${ph.length} photos · ${n} files (${(sz/1048576).toFixed(1)} MB)`}
+// ask for a user's lock (used for sensitive actions and parent overrides)
+function askSecret(U,title,ok){if(!U.lock){ok();return}
+  const a=$('#auth');a.classList.add('on');a.innerHTML=`<div><h3>🔒 ${esc(title)}</h3><div id="ai"></div><div class="m" id="ae"></div><button class="g" id="ac">Cancel</button></div>`;
+  const ai=a.querySelector('#ai'),er=a.querySelector('#ae'),fin=()=>{a.classList.remove('on');ok()},bad=m=>{er.style.color='#f88';er.textContent=m};
+  if(U.lock==='pattern')pat(ai,s=>s===U.secret?fin():bad('Wrong pattern'),'OK');
+  else{ai.innerHTML=`<input id="av" type="password" ${U.lock==='PIN'?'inputmode="numeric"':''} style="max-width:260px"><br><button class="b" id="ag">OK</button>`;ai.querySelector('#ag').onclick=()=>ai.querySelector('#av').value===U.secret?fin():bad('Wrong '+U.lock)}
+  a.querySelector('#ac').onclick=()=>a.classList.remove('on')}
+// ---- parental controls: daily time limit and bedtime for Child accounts ----
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const usedMin=U=>U.use&&U.use.d===today()?U.use.m:0;
+function inBed(u){if(!u.bed)return false;const n=new Date(),m=n.getHours()*60+n.getMinutes(),f=u.bed.f.split(':'),t=u.bed.t.split(':'),a=f[0]*60+ +f[1],b=t[0]*60+ +t[1];return a>b?(m>=a||m<b):(m>=a&&m<b)}
+function limitBlocked(){if(!multi()||CUR.role!=='child')return '';if(S.ovr&&Date.now()<S.ovr)return '';if(!readS(ownerUser()).lock)return '';   // limits only work when the owner has a lock
+  if(CUR.limit&&usedMin(S)>=CUR.limit)return 'Daily time limit reached';if(inBed(CUR))return 'Bedtime';return ''}
+function overrideAsk(bl){askSecret(readS(ownerUser()),bl+'. Owner: enter your lock to allow 30 more minutes',()=>{S.ovr=Date.now()+30*60000;save();toast('30 more minutes allowed');S.lock?ask(()=>go('home')):go('home')})}
+function usageTick(){if(!multi()||on('boot')||on('setup')||on('bl'))return;
+  if(!on('lock')){if(!S.use||S.use.d!==today())S.use={d:today(),m:0};S.use.m+=1/3;save()}
+  const bl=limitBlocked();if(bl&&!on('lock')){go('lock');notify('⏳ '+bl,'Ask the owner for more time.','Settings')}}
+let uInt=0;function startUsers(){if(window.__guestWipe){window.__guestWipe=0;DB.wipeUser('guest')}if(!uInt)uInt=setInterval(usageTick,20000)}
+// ---- accounts ----
+function enableMulti(){if(!REG)REG={v:1,cur:'owner',log:[],users:[{id:'owner',name:S.name||'Owner',role:'owner',emoji:'👑',color:'#ffd400',created:Date.now()}]};REG.on=1;REG.cur='owner';CUR=ownerUser();K=keyOf(CUR);regSave();renderLU();renderQU();grid();toast('Multiple users is on')}
+function disableMulti(){REG.on=0;REG.cur='owner';regSave();CUR={id:'owner',role:'owner',name:'Owner'};K='hbos3';renderLU();renderQU();grid();toast('Multiple users is off')}
+function addUser(o){const u={id:'u'+uid().slice(0,6),name:o.name.trim(),role:o.role,emoji:o.emoji,color:o.color,created:Date.now()};
+  if(o.role==='child'){u.allow=(o.allow||CHILD_DEFAULT).slice();u.limit=+o.limit||0;u.bed=o.bed||null}
+  REG.users.push(u);regSave();try{localStorage.setItem(keyOf(u),JSON.stringify({name:u.name,lang:S.lang,done:(o.role==='child')?1:0}))}catch(e){}return u}
+async function delUser(id){const u=REG.users.find(x=>x.id===id);if(!u)return;REG.users=REG.users.filter(x=>x.id!==id);regSave();try{localStorage.removeItem(keyOf(u))}catch(e){}await DB.wipeUser(id)}
+async function endGuest(id){REG.users=REG.users.filter(u=>u.id!==id);if(REG.cur===id)REG.cur='owner';regSave();try{localStorage.removeItem(keyOf(id))}catch(e){}await DB.wipeUser(id)}
+async function startGuest(){const old=REG.users.find(u=>u.role==='guest');if(old&&old.id===CUR.id)return;if(old)await endGuest(old.id);
+  const g={id:'guest',name:'Guest',role:'guest',emoji:'🧑‍🚀',color:'#8e8e93',created:Date.now()};REG.users.push(g);regSave();
+  try{localStorage.setItem(keyOf(g),JSON.stringify({name:'Guest',done:1,lang:S.lang}))}catch(e){}await DB.wipeUser('guest');await switchTo('guest');notify('🧑‍🚀 Guest session','Everything you do here is deleted when you leave.','Settings')}
+async function switchTo(id){const u=REG.users.find(x=>x.id===id);if(!u||u.id===CUR.id)return;
+  save();[...RUN].forEach(killTask);$('#qs').classList.remove('open');$('#nb').classList.remove('show');const old=CUR;
+  REG.cur=u.id;REG.log=(REG.log||[]);REG.log.unshift({t:Date.now(),id:u.id,n:u.name});REG.log.length=Math.min(REG.log.length,20);regSave();CUR=u;K=keyOf(u);loadS();
+  if(old.role==='guest')await endGuest(old.id);
+  grid();look();badge();renderLU();renderQU();$('#hint').textContent=t(0);S.done?go('lock'):setup();toast('👤 '+u.name)}
+// ---- lock screen: pick a user ----
+function renderLU(){const el=$('#lu');if(!multi()){el.innerHTML='';return}const bl=limitBlocked(),hasG=REG.users.some(u=>u.role==='guest');
+  el.innerHTML=(bl?`<div class="m" style="width:100%;color:#fc6;text-align:center">⏳ ${bl}</div>`:'')+REG.users.map(u=>`<div class="lu ${u.id===CUR.id?'me':''}" data-u="${u.id}"><i style="background:${u.color||'#555'}">${u.emoji||'👤'}</i><small>${esc(u.name)}</small></div>`).join('')+(hasG?'':'<div class="lu" data-u="__guest"><i style="background:#444">🧑‍🚀</i><small>Guest</small></div>')}
+$('#lu').onclick=e=>{const d=e.target.closest('.lu');if(!d)return;d.dataset.u==='__guest'?startGuest():switchTo(d.dataset.u)};
+// ---- quick settings: switch user ----
+let quOpen=0;
+function renderQU(){const el=$('#qu');if(!multi()){el.innerHTML='';return}const u=CUR;
+  el.innerHTML=`<div class="qr" data-q="t"><i style="background:${u.color||'#555'}">${u.emoji||'👤'}</i><span><b>${esc(u.name)}</b><small>${ROLES[u.role]}</small></span><span style="margin-left:auto">${quOpen?'▴':'▾ Switch user'}</span></div>`+
+   (quOpen?REG.users.filter(x=>x.id!==u.id).map(x=>`<div class="qr" data-q="${x.id}"><i style="background:${x.color||'#555'}">${x.emoji||'👤'}</i><span><b>${esc(x.name)}</b><small>${ROLES[x.role]}</small></span></div>`).join('')+(REG.users.some(x=>x.role==='guest')?'':'<div class="qr" data-q="__guest"><i style="background:#444">🧑‍🚀</i><span><b>Start guest session</b></span></div>')+(can('manage')?'<div class="qr" data-q="__manage"><i style="background:#333">⚙</i><span><b>Manage users</b></span></div>':''):'')}
+$('#qu').onclick=e=>{const d=e.target.closest('.qr');if(!d)return;const q=d.dataset.q;
+  if(q==='t'){quOpen=quOpen?0:1;renderQU()}else if(q==='__guest'){quOpen=0;startGuest()}else if(q==='__manage'){quOpen=0;$('#qs').classList.remove('open');const a=all().find(x=>x[0]==='Settings');if(a)openApp(a)}else{quOpen=0;switchTo(q)}};
+// ---- Settings: Users ----
+function usersUI(el){let ed=null,F=null;
+  const roleOpts=()=>role()==='owner'?['admin','standard','child']:['standard','child'];
+  const draw=async()=>{
+    if(!multi()){el.innerHTML=`<h3>👥 Users</h3>${can('toggle')?'<label><input type="checkbox" id="mu"> Multiple users</label><div class="m2">Lets other people have their own apps, files, settings and lock on this phone. You will be the Owner and can add, change and remove accounts.</div>':'<div class="m2">Only the owner can turn on multiple users.</div>'}`;const m=el.querySelector('#mu');if(m)m.onchange=e=>{if(e.target.checked){enableMulti();draw()}};return}
+    if(ed)return drawEdit();
+    const rows=REG.users.map(u=>{const U=readS(u),me=u.id===CUR.id;return `<div class="row" style="flex-wrap:wrap;gap:6px"><span style="display:flex;gap:10px;align-items:center"><i class="av" style="background:${u.color||'#555'}">${u.emoji||'👤'}</i><span><b>${esc(u.name)}</b>${me?' (you)':''}<br><small style="opacity:.6">${ROLES[u.role]} · today ${Math.round(usedMin(U))} min${u.role==='child'&&u.limit?' of '+u.limit:''}</small></span></span><span>${me?'':`<button class="g" data-sw="${u.id}">Switch</button>`}${(canEdit(u)||me)?`<button class="g" data-ed="${u.id}">Edit</button>`:''}${canEdit(u)?`<button class="g" data-rm="${u.id}" style="color:#e63946">Delete</button>`:''}</span></div>`}).join('');
+    const log=role()==='owner'&&REG.log&&REG.log.length?'<div class="m2">Recent sign-ins: '+REG.log.slice(0,5).map(l=>esc(l.n)+' '+new Date(l.t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})).join(' · ')+'</div>':'';
+    el.innerHTML=`<h3>👥 Users</h3>${can('toggle')?'<label><input type="checkbox" id="mu" checked> Multiple users</label>':''}${rows}${can('manage')?'<button class="b" data-add="1">＋ Add user</button>':''}${REG.users.some(u=>u.role==='guest')?'':'<button class="g" data-guest="1">🧑‍🚀 Start guest session</button>'}${log}`};
+  const drawEdit=async()=>{const isNew=ed==='new',me=!isNew&&ed===CUR.id,u=isNew?null:REG.users.find(x=>x.id===ed);if(!isNew&&!u){ed=null;return draw()}
+    if(!F)F=isNew?{name:'',role:'standard',emoji:EMOJI[1],color:COLORS[0],allow:CHILD_DEFAULT.slice(),limit:0,bed:null}:{name:u.name,role:u.role,emoji:u.emoji,color:u.color,allow:(u.allow||CHILD_DEFAULT).slice(),limit:u.limit||0,bed:u.bed||null};
+    const ro=me||(!isNew&&u.role==='owner')?[]:roleOpts(),apps=A.map(a=>a[0]).filter(n=>n!=='Settings'&&n!=='HyperBolt Store'),st=isNew?'':await userStats(u),ownerLock=!!readS(ownerUser()).lock;
+    el.innerHTML=`<h3>${isNew?'＋ New user':'✏ '+esc(u.name)}</h3><input id="un" placeholder="Name" value="${esc(F.name)}"><div class="m2">Picture</div><div>${EMOJI.map(e=>`<button class="${e===F.emoji?'b':'g'}" data-e="${e}">${e}</button>`).join('')}</div><div>${COLORS.map(c=>`<button data-c="${c}" style="background:${c};width:34px;height:34px;padding:0;border:3px solid ${c===F.color?'#fff':'transparent'}"></button>`).join('')}</div>`+
+     (ro.length?`<div class="m2">Role</div><select id="ur">${ro.map(r=>`<option value="${r}" ${r===F.role?'selected':''}>${ROLES[r]}</option>`).join('')}</select><div class="m2">${{admin:'Admin: can add and manage Standard and Child users.',standard:'Standard: uses the phone with their own apps, files and lock.',child:'Child: only uses apps you allow, with an optional daily limit and bedtime.'}[F.role]||''}</div>`:`<div class="m2">Role: ${ROLES[u?u.role:F.role]}</div>`)+
+     (F.role==='child'&&ro.length?`<h3>👶 Parental controls</h3>${ownerLock?'':'<div class="m" style="color:#fc6">Set a lock on the owner account first, so only you can give more time.</div>'}<div class="m2">Allowed apps</div>${apps.map(n=>`<label style="display:inline-block;margin:3px 8px 3px 0"><input type="checkbox" data-ap="${esc(n)}" ${F.allow.indexOf(n)>=0?'checked':''}> ${esc(n)}</label>`).join('')}<div class="m2">Daily time limit</div><select id="ul">${[0,30,60,90,120,180].map(m=>`<option value="${m}" ${+F.limit===m?'selected':''}>${m?m+' minutes':'No limit'}</option>`).join('')}</select><label><input type="checkbox" id="ub" ${F.bed?'checked':''}> Bedtime (phone locks)</label>${F.bed?`<div>From <input type="time" id="uf" value="${F.bed.f}" style="width:auto"> to <input type="time" id="ut" value="${F.bed.t}" style="width:auto"></div>`:''}`:'')+
+     `<div class="m" id="um" style="color:#f88"></div><div>${isNew?'<button class="b" data-a="create">Create user</button>':'<button class="b" data-a="save">Save</button>'}<button class="g" data-a="cancel">Cancel</button></div>${!isNew&&canEdit(u)?'<button class="g" data-a="rlock">Reset their lock</button><button class="g" data-a="del" style="color:#e63946">🗑 Delete user</button>':''}${!isNew&&me&&u.role!=='owner'?'<button class="g" data-a="delme" style="color:#e63946">🗑 Delete my account</button>':''}${st?`<div class="m2">${st}</div>`:''}`};
+  const removeUser=async id=>{const u=REG.users.find(x=>x.id===id);if(!u||u.role==='owner')return;const self=u.id===CUR.id;if(!(self||canEdit(u)))return;
+    if(!await osConfirm(self?'Delete your account?':'Delete '+u.name+'?','This will delete the user and all of their apps, files and photos.','DELETE',true))return;
+    askSecret(readS(CUR),'Confirm with your lock to delete '+u.name,async()=>{if(self)await switchTo(ownerUser().id);await delUser(id);renderLU();renderQU();toast('User deleted');if(!self){ed=null;F=null;draw()}})};
+  const grab=()=>{const n=el.querySelector('#un');if(n&&F)F.name=n.value};
+  el.addEventListener('click',async e=>{const t=e.target,d=t.dataset;
+    if(d.sw){switchTo(d.sw);return}if(d.rm){removeUser(d.rm);return}
+    if(d.add){ed='new';F=null;draw();return}if(d.ed){ed=d.ed;F=null;draw();return}if(d.guest){startGuest();return}
+    if(d.e){grab();F.emoji=d.e;draw();return}if(d.c){grab();F.color=d.c;draw();return}
+    if(!d.a)return;grab();const msg=m=>{const x=el.querySelector('#um');if(x)x.textContent=m};
+    if(d.a==='cancel'){ed=null;F=null;draw()}
+    else if(d.a==='create'){if(!F.name.trim()){msg('Enter a name');return}if(F.role==='child'&&(F.limit||F.bed)&&!readS(ownerUser()).lock){msg('Set a lock on the owner account first.');return}addUser(F);ed=null;F=null;renderLU();renderQU();toast('User added');draw()}
+    else if(d.a==='save'){if(!F.name.trim()){msg('Enter a name');return}const u=REG.users.find(x=>x.id===ed),roleChange=u.role!==F.role&&u.role!=='owner';
+      const apply=()=>{const nm=F.name.trim();u.name=nm;u.emoji=F.emoji;u.color=F.color;patchUserS(u,o=>{o.name=nm});if(roleChange){u.role=F.role;if(F.role==='child'){u.allow=F.allow.slice();u.limit=+F.limit||0;u.bed=F.bed}else{delete u.allow;delete u.limit;delete u.bed}}else if(u.role==='child'){u.allow=F.allow.slice();u.limit=+F.limit||0;u.bed=F.bed}
+        regSave();renderLU();renderQU();grid();ed=null;F=null;toast('Saved');draw()};
+      if(F.role==='child'&&(F.limit||F.bed)&&!readS(ownerUser()).lock){msg('Set a lock on the owner account first.');return}
+      roleChange?askSecret(readS(CUR),'Confirm with your lock to change a role',apply):apply()}
+    else if(d.a==='rlock'){askSecret(readS(CUR),'Confirm with your lock',()=>{const u=REG.users.find(x=>x.id===ed);patchUserS(u,o=>{o.lock='';o.secret='';o.face=0;o.fp=0;o.cred=''});toast('Their lock was removed')})}
+    else if(d.a==='delme'){removeUser(ed)}
+    else if(d.a==='del'){const u=REG.users.find(x=>x.id===ed);if(!await osConfirm('Delete '+u.name+'?','This will delete the user and all of their apps, files and photos.','DELETE',true))return;askSecret(readS(CUR),'Confirm with your lock to delete '+u.name,async()=>{await delUser(u.id);ed=null;F=null;renderLU();renderQU();toast('User deleted');draw()})}});
+  el.addEventListener('change',async e=>{const t=e.target;if(t.id==='mu'&&!t.checked){if(await osConfirm('Turn off multiple users?','Other accounts stay saved but cannot be used until you turn it on again.','TURN OFF',false)){disableMulti();draw()}else t.checked=true;return}if(!F)return;grab();
+    if(t.id==='ur'){F.role=t.value;draw()}else if(t.id==='ul')F.limit=+t.value;else if(t.id==='ub'){F.bed=t.checked?{f:'21:00',t:'07:00'}:null;draw()}else if(t.id==='uf')F.bed.f=t.value;else if(t.id==='ut')F.bed.t=t.value;
+    else if(t.dataset.ap){const n=t.dataset.ap,i=F.allow.indexOf(n);t.checked?(i<0&&F.allow.push(n)):(i>=0&&F.allow.splice(i,1))}
+    });
+  draw()}
+
+// ===== 3.7.1: System check (fingerprint, Face ID, camera) =====
+async function waTest(){if(!(window.PublicKeyCredential&&navigator.credentials))return 'unsupported';if(!window.isSecureContext||!location.hostname)return 'address';
+  try{if(!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()))return 'nosensor';const r=n=>crypto.getRandomValues(new Uint8Array(n));
+    await navigator.credentials.create({publicKey:{challenge:r(32),rp:{name:'HyperBolt OS'},user:{id:r(16),name:'test',displayName:'test'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'}}});return 'ok'}
+  catch(e){return e.name==='NotAllowedError'?'cancel':'unsupported'}}
+function checkUI(el){
+  const draw=async()=>{const secure=!!window.isSecureContext,host=location.hostname,proto=location.protocol,isLocal=host==='localhost'||host==='127.0.0.1',addrOk=!!host&&(proto==='https:'||isLocal);
+    let sensor=false;try{sensor=!!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){}
+    let cams=-1;try{cams=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='videoinput').length}catch(e){}
+    const bioOk=addrOk&&sensor,row=(k,v,ok)=>`<div class="row"><span>${k}</span><b style="color:${ok?'#2ecc71':'#e67e22'}">${v}</b></div>`;
+    el.innerHTML=`<h3>🔍 System check</h3>`+
+     row('Page address',proto==='file:'?'a file on this device':proto+'//'+host,addrOk)+
+     row('Fingerprint / Face ID',bioOk?'ready':!addrOk?'needs https:// or http://localhost':'no fingerprint or face set up on this device',bioOk)+
+     row('Camera',cams<0?'not available':cams+' found'+(secure?'':' (needs a secure page)'),cams>0&&secure)+
+     `<div><button class="g" id="ck1">Test fingerprint / face</button><button class="g" id="ck2">Test camera</button></div><div class="m2" id="ckm"></div><div id="ckv"></div>`+
+     (addrOk?'':`<div class="m2 cm">Fingerprint and Face ID only work on a secure address. Opening this file straight from storage cannot work. Run the small helper that comes with HyperBolt:<pre>python3 serve.py</pre>then open the address it prints (http://localhost:8000/…). No Python? Use <pre>node serve.js</pre> On Android, install Termux and run the same command there. Or put this file on a website that uses https://.</div>`);
+    el.querySelector('#ck1').onclick=async()=>{const m=el.querySelector('#ckm');m.textContent='Use your fingerprint or face when asked…';const r=await waTest();m.textContent={ok:'✔ Fingerprint / face works on this device.',cancel:'Cancelled. Try again.',address:'This address is not secure enough. See the steps above.',nosensor:'This device has no fingerprint or face unlock set up.',unsupported:'This browser does not support it.'}[r]};
+    el.querySelector('#ck2').onclick=async()=>{const m=el.querySelector('#ckm'),v=el.querySelector('#ckv');m.textContent='Opening the camera…';
+      try{const st=await navigator.mediaDevices.getUserMedia({video:true});const vid=document.createElement('video');vid.srcObject=st;vid.muted=true;vid.setAttribute('playsinline','');vid.style.cssText='width:100%;border-radius:12px;margin-top:8px';v.replaceChildren(vid);await vid.play();m.textContent='✔ Camera works.';setTimeout(()=>{st.getTracks().forEach(t=>t.stop());v.innerHTML=''},3000)}catch(e){m.textContent='Camera blocked or not found. Allow it in your browser.'}}};
+  draw()}
+
 // ---- start ----
-$('#hint').textContent=t(0);look();tick();
+$('#hint').textContent=t(0);look();tick();badge();
 const READY=Math.round(performance.now()-T0);
-setTimeout(()=>{$('#boot').classList.remove('on');S.done&&location.hash!=='#setup'?go('lock'):setup()},700);
+$('#boot').addEventListener('pointerdown',()=>{const n=Date.now();bt=bt.filter(x=>n-x<2000);bt.push(n);if(bt.length>=5){bt=[];openBL()}});
+bootSeq();
 </script>
 </body></html>
